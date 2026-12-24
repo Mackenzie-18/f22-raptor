@@ -1,0 +1,42 @@
+// Engine and machinery sound, made from filtered noise and a few oscillators. Nothing exists before the first click on the sound button.
+// The engines follow the throttle (idle whine, then roar, then the crackle of the afterburner) and the place of the listener: whine ahead of the
+// intakes, roar behind the nozzles, duller and quieter with distance, panned to the side where the aircraft is, muffled under a closed canopy.
+// A feature that has a throttle sets `throttle` (0..1); without one it is null and only the afterburner is heard on top of the idle.
+import * as THREE from 'three';
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), SERVO = { gear: [92, 640, .5], canopy: [168, 1250, .26], bayMain: [128, 900, .42], baySide: [150, 1100, .34], gunDoor: [230, 1700, .2], refuelDoor: [205, 1500, .2] }; // pitch of the pump, colour of the hiss, loudness
+export class EngineSound {
+  constructor() { this.on = false; this.throttle = null; this.busy = new Map(); this.v = new THREE.Vector3(); }
+  noise(seconds, make) { const c = this.c, n = Math.round(c.sampleRate * seconds), over = Math.round(c.sampleRate * .09), b = c.createBuffer(2, n + over, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); make(d, n + over, c.sampleRate); for (let i = 0; i < over; i++) { const k = i / over; d[i] = d[i] * Math.sqrt(k) + d[n + i] * Math.sqrt(1 - k); } } const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = seconds; s.start(); return s; }
+  async start() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; if (!this.c) this.build(new AC());
+    await Promise.race([this.c.resume(), new Promise(r => setTimeout(r, 1500))]); if (this.c.state !== 'running') return false; /* some browsers never answer when sound is not allowed */ this.on = true; this.master.gain.setTargetAtTime(.55, this.c.currentTime, .5); return true;
+  }
+  build(c) {
+    this.c = c; const gain = (v, to) => { const g = c.createGain(); g.gain.value = v; if (to) g.connect(to); return g; }, filter = (type, f, q, to) => { const n = c.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; n.connect(to); return n; };
+    const comp = c.createDynamicsCompressor(); comp.connect(c.destination); this.master = gain(0, comp); this.air = filter('lowpass', 9000, .4, this.master); /* distance and the canopy take the treble */ this.pan = c.createStereoPanner ? c.createStereoPanner() : gain(1); this.pan.connect(this.air);
+    const pink = this.noise(5, (d, n) => { let a = 0, b = 0, e = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a = .997 * a + .03 * w; b = .97 * b + .09 * w; e = .75 * e + .25 * w; d[i] = (a * 1.3 + b * .8 + e * .35) * .8; } });
+    const band = (type, f, q, src = pink) => { const v = gain(0, this.pan), n = filter(type, f, q, v); src.connect(n); return { n, v }; };
+    this.rumble = band('lowpass', 95, .8); this.roar = band('bandpass', 300, .45); this.tear = band('bandpass', 1100, .5); this.hiss = band('highpass', 3000, .4); this.fan = band('bandpass', 2400, 5);
+    // Slow uneven swell, so that the roar never sounds like a machine loop
+    const swell = this.noise(7, (d, n, r) => { let a = 0; const k = Math.exp(-6.28 * 3 / r); for (let i = 0; i < n; i++) { a = k * a + (1 - k) * (Math.random() * 2 - 1); d[i] = a * 40; } }); this.swell = gain(0); swell.connect(this.swell); this.swell.connect(this.roar.v.gain);
+    // Crackle: steep pressure jumps with a slow fall, at irregular moments
+    const pops = this.noise(4.3, (d, n, r) => { let next = 0, v = 0; for (let i = 0; i < n; i++) { if (i >= next) { v += (.35 + .65 * Math.random()) * (Math.random() < .12 ? 1.6 : .7); next = i + r * (-Math.log(1 - Math.random()) / 85 + .0015); } v *= 1 - 260 / r; d[i] = Math.tanh(v) - .22; } }); this.crackle = band('highpass', 240, .5, pops);
+    this.whine = [[1, .030], [1.503, .012], [2.01, .013], [3.02, .005]].map(([k, g], i) => { const o = c.createOscillator(), v = gain(0, this.pan), wob = c.createOscillator(), w = gain(2.2 * k); o.type = 'sine'; o.frequency.value = 1240 * k; wob.frequency.value = .23 + i * .11; wob.connect(w).connect(o.frequency); wob.start(); o.connect(v); o.start(); return { o, v, k, g }; });
+    this.thumps = this.noise(1, (d, n) => { for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; });
+  }
+  stop() { this.on = false; if (this.c) { this.master.gain.setTargetAtTime(0, this.c.currentTime, .18); setTimeout(() => { if (!this.on) this.c.suspend(); }, 900); } }
+  // Called on every frame while the sound is on. moves: the joints on their way, name -> { from, to, t, ms }
+  hear({ camera, center, burner = 0, moves, inside = false }) {
+    if (!this.on) return; const t = this.c.currentTime, v = this.v.copy(camera.position).sub(center), dist = v.length(), behind = -v.x / Math.max(1, dist), near = 1 / (1 + Math.max(0, dist - 6) / 15), muff = inside ? .34 : 1, s = (p, x, k = .14) => p.setTargetAtTime(x, t, k);
+    const th = clamp(Math.max(this.throttle ?? 0, burner)), run = this.run = (this.run ?? th) + (th - (this.run ?? th)) * .03, k = near * muff, aft = .55 + .45 * clamp(.5 + behind * .8), fore = .35 + .65 * clamp(.5 - behind * .8);
+    (this.q ||= new THREE.Quaternion()).copy(camera.quaternion).invert(); v.copy(center).sub(camera.position).applyQuaternion(this.q); if (this.pan.pan) s(this.pan.pan, inside ? 0 : clamp(v.x / Math.max(4, dist) * 1.1, -.75, .75));
+    s(this.air.frequency, inside ? 620 : 2200 + 11000 * near); s(this.rumble.v.gain, (.42 + .8 * run + 1.1 * burner) * k * aft); s(this.rumble.n.frequency, 85 + 70 * run + 60 * burner); s(this.roar.v.gain, (.10 + .75 * run * run + .55 * burner) * k * aft); s(this.roar.n.frequency, 260 + 260 * run + 180 * burner); s(this.swell.gain, (.02 + .22 * run + .2 * burner) * k * aft);
+    s(this.tear.v.gain, (.02 + .26 * run * run + .22 * burner) * k * aft); s(this.hiss.v.gain, (.030 + .05 * run) * k * fore); s(this.fan.v.gain, (.11 + .12 * run) * k * fore); s(this.fan.n.frequency, 2100 + 1700 * run); s(this.crackle.v.gain, .55 * burner * burner * k * aft); for (const w of this.whine) { s(w.v.gain, w.g * k * fore * (1 - .45 * run) * 1.5); s(w.o.frequency, 1240 * w.k * (1 + .62 * run), .3); }
+    for (const [n, m] of moves || []) if (SERVO[n] && !this.busy.has(n)) this.motor(n, near * (inside ? .7 : 1)); for (const [n, b] of this.busy) { const m = moves?.get(n); if (m) { const e = 4 * m.t * (1 - m.t); s(b.o.frequency, b.f * (.72 + .5 * e), .05); s(b.o2.frequency, b.f * 2.02 * (.72 + .5 * e), .05); } else { this.busy.delete(n); s(b.g.gain, 0, .05); b.o.stop(t + .4); b.o2.stop(t + .4); b.src.stop(t + .4); this.thump(n, near); } }
+  }
+  // Hydraulic pump or motor of one moving part, for as long as it moves
+  motor(name, near) { const c = this.c, t = c.currentTime, [f, hz, loud] = SERVO[name], g = c.createGain(), o = c.createOscillator(), o2 = c.createOscillator(), a = c.createGain(), b = c.createGain(), lp = c.createBiquadFilter(), bp = c.createBiquadFilter(), h = c.createGain(), src = c.createBufferSource(); g.gain.value = 0; g.gain.setTargetAtTime(loud * near, t, .06); g.connect(this.pan); o.type = 'sawtooth'; o2.type = 'triangle'; o.frequency.value = f * .7; o2.frequency.value = f * 1.4; a.gain.value = .11; b.gain.value = .12; h.gain.value = .22; lp.type = 'lowpass'; lp.frequency.value = f * 7; bp.type = 'bandpass'; bp.frequency.value = hz; bp.Q.value = 1.4; o.connect(a).connect(lp); o2.connect(b).connect(lp); lp.connect(g); src.buffer = this.thumps.buffer; src.loop = true; src.connect(bp).connect(h).connect(g); [o, o2, src].forEach(x => x.start()); this.busy.set(name, { o, o2, src, g, f }); }
+  // The part reaches its stop
+  thump(name, near) { const c = this.c, t = c.currentTime, big = name === 'gear' ? 1 : name === 'canopy' ? .6 : .5, g = c.createGain(), o = c.createOscillator(), n = c.createBufferSource(), f = c.createBiquadFilter(), h = c.createGain(); g.gain.setValueAtTime(.75 * big * near, t); g.gain.exponentialRampToValueAtTime(.001, t + .28); g.connect(this.pan); o.frequency.setValueAtTime(120 * (1.5 - .6 * big), t); o.frequency.exponentialRampToValueAtTime(44, t + .16); o.connect(g); n.buffer = this.thumps.buffer; f.type = 'lowpass'; f.frequency.value = 900; h.gain.setValueAtTime(.35, t); h.gain.exponentialRampToValueAtTime(.001, t + .07); n.connect(f).connect(h).connect(g); o.start(); n.start(); o.stop(t + .3); n.stop(t + .3); }
+}

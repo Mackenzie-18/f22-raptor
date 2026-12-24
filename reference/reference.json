@@ -1,0 +1,2431 @@
+{
+ "colours" : {
+  "bayInterior" : {
+   "confidence" : "estimated",
+   "hex" : "#DAD8CE",
+   "note" : "White bay with grey/black lines and launchers",
+   "source" : "photo-bay-a11"
+  },
+  "camoDark" : {
+   "confidence" : "estimated",
+   "fs" : "FS36176",
+   "hex" : "#5F666D",
+   "note" : "FS number quoted by modelling sources; hex estimated. Sampled in photo a10: #5F5D60.",
+   "source" : "finescale-colours"
+  },
+  "camoLight" : {
+   "confidence" : "estimated",
+   "fs" : "FS36251",
+   "hex" : "#8C9296",
+   "note" : "FS number quoted by modelling sources; the hex is an estimated sRGB match. Metallic topcoat makes it swing from about #676B6D (shade) to #BAB9B4 (sun).",
+   "source" : "finescale-colours"
+  },
+  "canopyTint" : {
+   "confidence" : "estimated",
+   "hex" : "#8A6F3A",
+   "note" : "Gold/bronze reflective film at grazing angles, dark smoke green (#16201C) face-on",
+   "source" : "photo-top-c16"
+  },
+  "edgeTreatment" : {
+   "confidence" : "estimated",
+   "hex" : "#A9AEB0",
+   "note" : "Lighter non-metallic band 0.15-0.25 m wide on all leading/trailing edges; sampled #B7BCBC in sun. In flat light (a11, a25) the same band can look DARKER than the metallic skin.",
+   "source" : "photo-antennas-a10"
+  },
+  "formationLight" : {
+   "confidence" : "estimated",
+   "hex" : "#C9C58A",
+   "note" : "Unlit strip light",
+   "source" : "photo-nosegear-c14"
+  },
+  "gearWhite" : {
+   "confidence" : "estimated",
+   "hex" : "#E4E5E2",
+   "note" : "Gear legs, bay walls and door inner faces are gloss white",
+   "source" : "photo-front-b05"
+  },
+  "heatPanel" : {
+   "confidence" : "estimated",
+   "hex" : "#A9AB98",
+   "note" : "Pale green-grey heat-resistant panels aft of APU and spine exhausts",
+   "source" : "photo-top-c04"
+  },
+  "markings" : {
+   "confidence" : "estimated",
+   "hex" : "#6E757B",
+   "note" : "Low-visibility grey, low contrast; light grey variant on dark tail panels",
+   "source" : "photo-belly-a25"
+  },
+  "nozzleBand" : {
+   "confidence" : "estimated",
+   "hex" : "#978372",
+   "note" : "Bare titanium-brown band ahead of the flaps, upper",
+   "source" : "photo-top-c04"
+  },
+  "nozzleMetal" : {
+   "confidence" : "estimated",
+   "hex" : "#7A6B5C",
+   "note" : "Inner flap faces: heat-tinted brown-grey with streaks and fine dot texture; sampled #706559 to #827172",
+   "source" : "photo-nozzle-a07"
+  },
+  "radome" : {
+   "confidence" : "estimated",
+   "hex" : "#A2A6A9",
+   "note" : "Sampled #B6B7B9 in sun; slightly lighter and less metallic than the skin",
+   "source" : "photo-antennas-a10"
+  },
+  "tyre" : {
+   "confidence" : "estimated",
+   "hex" : "#1E1E20",
+   "note" : "",
+   "source" : "photo-front-a08"
+  },
+  "wheelHub" : {
+   "confidence" : "estimated",
+   "hex" : "#C9CBCB",
+   "note" : "",
+   "source" : "photo-nosegear-c14"
+  }
+ },
+ "conflicts" : [
+  {
+   "chosen" : "5.08 m (16 ft 8 in)",
+   "item" : "overall height",
+   "reason" : "USAF/Lockheed 2006 info sheet and current fact data give 16.67 ft; 3-view front view scaled by span gives 5.06",
+   "rejected" : "5.00 m (16 ft 5 in): aerospaceweb and the caption on the USAF 3-view"
+  },
+  {
+   "chosen" : "78.04 m2 (840 sq ft)",
+   "item" : "wing area",
+   "reason" : "Operator value",
+   "rejected" : "78.0 m2 / 838 sq ft (aerospaceweb)"
+  },
+  {
+   "chosen" : "2.357 and 0.1685 (VT 2005)",
+   "item" : "aspect and taper ratio",
+   "reason" : "b^2/S = 2.356; taper 0.1685 closes the 42/-17 trapezoid, 0.155 does not",
+   "rejected" : "2.1 and 0.155 (VT 2009, 2011); span 42.5 ft (VT 2009)"
+  },
+  {
+   "chosen" : "0.5 deg (VT 2005)",
+   "item" : "wing root twist",
+   "reason" : "The 2011 deck plots 5 deg; the 2005 deck lists 0.5. 5 deg is implausible against photos. Low certainty",
+   "rejected" : "5 deg (VT 2011)"
+  },
+  {
+   "chosen" : "28 deg measured",
+   "item" : "fin cant",
+   "reason" : "Two independent measurements from the 3-view agree at 27.9 to 28.0",
+   "rejected" : "27 deg (one web source)"
+  },
+  {
+   "chosen" : "x=-5.75 (photo a25)",
+   "item" : "intake outer lip station",
+   "reason" : "Photo is better calibrated; info-sheet render gives -5.73",
+   "rejected" : "x=-5.61 (3-view plan)"
+  },
+  {
+   "chosen" : "x=-16.82 (a25; 3-view plan -16.86; info sheet -16.80)",
+   "item" : "lower nozzle flap tip",
+   "reason" : "Three against one",
+   "rejected" : "x=-16.99 (3-view side)"
+  },
+  {
+   "chosen" : "Separate X (34.0 px/m) and Z (34.39 px/m) scales, used only for details",
+   "item" : "3-view plan scale",
+   "reason" : "Length and span disagree by 1.1%, just over the 1% rule. Outline therefore taken from photo a25 (0.2%). With split scales the drawing returns 41.8 deg sweep and matches a25 within about 0.1 m",
+   "rejected" : "Single scale"
+  },
+  {
+   "chosen" : "33.76 px/m lengthwise, 32.80 px/m vertical",
+   "item" : "3-view side scale",
+   "reason" : "Vertical fixed to the published 5.08 m. Fuselage heights could be 3% too large if the extra height is really all in the gear",
+   "rejected" : "33.76 both ways (total height 4.94 m)"
+  },
+  {
+   "chosen" : "Dimensions table and as cross-check",
+   "item" : "info-sheet render",
+   "reason" : "CAD-style render has curved wing trailing edge and extended gear legs",
+   "rejected" : "As outline source"
+  },
+  {
+   "chosen" : "none used",
+   "item" : "YF-22 material",
+   "reason" : "Prototype: 48 deg sweep, different fins, canopy, intakes and nose",
+   "rejected" : "File:YF-22_Lightning_II_\"Rzuty\"_outline_drawing.png; Commons categories Lockheed YF-22, Cockpit of YF-22, YF119 engine photos"
+  },
+  {
+   "chosen" : "not used for measuring",
+   "item" : "EMD aircraft",
+   "reason" : "EMD airframes, not production",
+   "rejected" : "F-22 91-4003 Museum.png; F-22 91-4002 over Edwards AFB.jpg"
+  }
+ ],
+ "coordinateSystem" : "Metres. +X forward, +Y up, +Z starboard (right wing). Origin at the radome tip, so stations are negative x. Ground plane y=dimensions.groundY.value, parallel to X.",
+ "details" : [
+  {
+   "confidence" : "measured",
+   "id" : "main-bay-door-outer",
+   "kind" : "door",
+   "mirrored" : true,
+   "name" : "Main weapon bay outer bi-fold door panel",
+   "note" : "Hinged on the outer edge at z=1.10; folds against inner panel. Fore/aft ends +-0.15 m.",
+   "outline" : [[-6.62,1.1],[-6.45,0.36],[-10.95,0.36],[-11.02,0.55],[-10.62,1.1]],
+   "outlinePlane" : "xz",
+   "position" : [-8.7,-0.7,0.73],
+   "size" : [4.4,0.74],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "main-bay-door-inner",
+   "kind" : "door",
+   "mirrored" : true,
+   "name" : "Main weapon bay inner bi-fold door panel",
+   "note" : "Meets its mirror at the centreline (main bay split along the centreline). Front edge sits just behind the nose-gear cone fairing.",
+   "outline" : [[-6.45,0.36],[-6.62,0],[-10.62,0],[-10.95,0.36]],
+   "outlinePlane" : "xz",
+   "position" : [-8.7,-0.7,0.18],
+   "size" : [4.4,0.36],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "main-bay-keel",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Main weapon bay centreline seam",
+   "position" : [-8.6,-0.7,0],
+   "size" : [4,0.02],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "main-bay-aft-chevron",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Main bay aft sawtooth (one V per bay, point at z=0.55)",
+   "note" : "Tip x=-10.75 in a11, -11.0 to -11.15 in a25/a02: +-0.2 m",
+   "outline" : [[-10.62,0],[-11.02,0.55],[-10.62,1.1]],
+   "outlinePlane" : "xz",
+   "position" : [-10.8,-0.67,0.55],
+   "size" : [0.4,1.1],
+   "source" : "photo-bay-a11",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "side-bay-door",
+   "kind" : "door",
+   "mirrored" : true,
+   "name" : "Side weapon bay (AIM-9) two-panel door",
+   "note" : "On the sloping intake side wall; two panels split by a lengthwise seam. Sawtooth fore and aft ends.",
+   "outline" : [[-7.116,0.015],[-7.19,-0.091],[-7.027,-0.305],[-7.204,-0.595],[-10.493,-0.534],[-10.404,-0.396],[-10.478,-0.244],[-10.404,-0.061],[-10.448,0.052]],
+   "outlinePlane" : "xy",
+   "position" : [-8.77,-0.27,1.66],
+   "size" : [3.45,0.62],
+   "source" : "usaf-3view",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "side-bay-seam",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Side bay lengthwise split line",
+   "position" : [-8.77,-0.27,1.66],
+   "size" : [3.4,0.02],
+   "source" : "usaf-3view",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "flare-dispenser-door",
+   "kind" : "door",
+   "mirrored" : true,
+   "name" : "Countermeasures (flare) bay door behind the side bay",
+   "note" : "Function from Wikipedia: a small countermeasures bay is behind each side bay.",
+   "outline" : [[-10.537,-0.107],[-10.922,-0.122],[-11.085,-0.351],[-10.922,-0.595],[-10.567,-0.61],[-10.611,-0.457],[-10.552,-0.351],[-10.611,-0.244]],
+   "outlinePlane" : "xy",
+   "position" : [-10.8,-0.35,1.62],
+   "size" : [0.55,0.5],
+   "source" : "usaf-3view",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "nose-gear-door",
+   "kind" : "door",
+   "mirrored" : true,
+   "name" : "Nose landing gear door (pair, hinged at the sides)",
+   "note" : "Opens to hang vertically each side of the strut (b05, c14). Forward end pointed, aft end meets the cone fairing.",
+   "outline" : [[-4.5,0.12],[-4.72,0.3],[-6.05,0.33],[-6.2,0.2],[-6.1,0],[-4.5,0]],
+   "outlinePlane" : "xz",
+   "position" : [-5.35,-0.68,0.2],
+   "size" : [1.65,0.3],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "nose-gear-cone",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Pointed cone fairing behind nose gear bay",
+   "outline" : [[-5.98,0.15],[-6.62,0],[-5.98,-0.15]],
+   "outlinePlane" : "xz",
+   "position" : [-6.3,-0.72,0],
+   "size" : [0.65,0.3],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "nose-gear-wheel",
+   "kind" : "gear",
+   "mirrored" : false,
+   "name" : "Nose wheel (single)",
+   "note" : "Axle position gear down. Retracts forward.",
+   "position" : [-5.7,-1.395,0],
+   "size" : [0.6,0.2],
+   "source" : "usaf-3view",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "main-gear-wheel",
+   "kind" : "gear",
+   "mirrored" : true,
+   "name" : "Main wheel (single)",
+   "note" : "Axle position gear down. Track is published (3.23 m). Strut slants outboard from the lower fuselage corner; wheel retracts outboard-up into the lower side (see a25, a05, b05).",
+   "position" : [-11.83,-1.23,1.615],
+   "size" : [0.93,0.3],
+   "source" : "usaf-3view",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "main-gear-door-outer",
+   "kind" : "door",
+   "mirrored" : true,
+   "name" : "Main gear outer door, sawtooth fore and aft edges",
+   "note" : "Sawtooth: about 3 teeth fore, 2 aft, ~0.13 m deep. Hangs from the wing underside when open (outer hinge z~2.6).",
+   "outline" : [[-11.32,1.62],[-11.2,1.8],[-11.32,1.95],[-11.2,2.12],[-11.32,2.28],[-11.42,2.58],[-12.05,2.58],[-12.32,2.28],[-12.42,2.08],[-12.28,1.92],[-12.4,1.72],[-12.25,1.6]],
+   "outlinePlane" : "xz",
+   "position" : [-11.85,-0.2,2.2],
+   "size" : [1.3,1.05],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "main-gear-door-inner",
+   "kind" : "door",
+   "mirrored" : true,
+   "name" : "Main gear inner door",
+   "note" : "Parallelogram with 42 deg ends",
+   "outline" : [[-11.12,1.1],[-11.55,1.58],[-12.22,1.45],[-11.92,1.12]],
+   "outlinePlane" : "xz",
+   "position" : [-11.65,-0.58,1.3],
+   "size" : [1.15,0.45],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "nose-gear-lights",
+   "kind" : "light",
+   "mirrored" : true,
+   "name" : "Taxi/landing light pair on nose strut",
+   "note" : "Two round lamps side by side, just below the bay",
+   "position" : [-5.6,-0.85,0.12],
+   "size" : [0.12,0.12],
+   "source" : "photo-front-a08",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "gun-door",
+   "kind" : "door",
+   "mirrored" : false,
+   "name" : "M61A2 muzzle door (starboard only)",
+   "note" : "Right wing root per Wikipedia text; outline from 3-view. +Z side only, do NOT mirror.",
+   "outline" : [[-8.288,1.623],[-8.391,1.71],[-9.171,1.71],[-9.259,1.593],[-9.171,1.463],[-8.318,1.463],[-8.376,1.535]],
+   "outlinePlane" : "xz",
+   "position" : [-8.78,0.63,1.58],
+   "size" : [0.97,0.26],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "gun-bay-panel",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Gun and ammunition bay access panel (starboard)",
+   "note" : "+Z side only",
+   "outline" : [[-9.171,1.71],[-9.259,1.782],[-10.435,1.782],[-10.582,1.928],[-11.582,1.913],[-11.024,1.245],[-10.524,1.245],[-10.347,1.419],[-9.259,1.419]],
+   "outlinePlane" : "xz",
+   "position" : [-9.95,0.62,1.58],
+   "size" : [1.85,0.45],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "starboard-hex-vent",
+   "kind" : "vent",
+   "mirrored" : false,
+   "name" : "Dark hexagonal vent at the aft end of the gun panel (starboard)",
+   "note" : "Position measured; function (gun-gas purge / cooling exhaust) ESTIMATED",
+   "outline" : [[-10.494,1.564],[-10.671,1.797],[-10.935,1.797],[-11.097,1.564],[-10.935,1.332],[-10.7,1.332]],
+   "outlinePlane" : "xz",
+   "position" : [-10.75,0.66,1.57],
+   "size" : [0.61,0.46],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "port-hex-panel",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Hexagonal access panel (port)",
+   "note" : "-Z side only",
+   "outline" : [[-9.612,-1.532],[-9.788,-1.329],[-9.994,-1.329],[-10.2,-1.532],[-9.994,-1.765],[-9.788,-1.765]],
+   "outlinePlane" : "xz",
+   "position" : [-9.9,0.62,-1.54],
+   "size" : [0.6,0.44],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "apu-exhaust",
+   "kind" : "vent",
+   "mirrored" : false,
+   "name" : "APU exhaust: diamond opening in a hexagonal frame (port upper shoulder)",
+   "note" : "-Z side only. Position measured; identification as APU exhaust ESTIMATED (light heat-resistant panel follows it, c04/c16).",
+   "outline" : [[-10.685,-1.591],[-10.803,-1.474],[-10.921,-1.591],[-10.803,-1.707]],
+   "outlinePlane" : "xz",
+   "position" : [-10.8,0.64,-1.59],
+   "size" : [0.25,0.25],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "apu-exhaust-frame",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Hexagonal frame around APU exhaust",
+   "outline" : [[-10.553,-1.576],[-10.7,-1.387],[-10.906,-1.387],[-11.053,-1.576],[-10.906,-1.78],[-10.7,-1.78]],
+   "outlinePlane" : "xz",
+   "position" : [-10.8,0.64,-1.59],
+   "size" : [0.52,0.4],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "apu-heat-panel",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Light-coloured panel aft of APU exhaust (port)",
+   "note" : "Pale green-grey; pointed aft end. +-0.1 m",
+   "outline" : [[-11.05,-1.42],[-12.1,-1.42],[-12.35,-1.62],[-12.1,-1.92],[-11.15,-1.92]],
+   "outlinePlane" : "xz",
+   "position" : [-11.75,0.6,-1.65],
+   "size" : [1.3,0.5],
+   "source" : "photo-top-c04",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aar-door",
+   "kind" : "door",
+   "mirrored" : false,
+   "name" : "Aerial refuelling receptacle doors (two, split on centreline)",
+   "note" : "Hexagonal; white/black approach markings run forward x=-8.6 to -9.55",
+   "outline" : [[-9.465,0],[-9.641,0.212],[-10.082,0.212],[-10.303,0],[-10.082,-0.209],[-9.641,-0.209]],
+   "outlinePlane" : "xz",
+   "position" : [-9.88,0.99,0],
+   "size" : [0.84,0.41],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aar-marking",
+   "kind" : "marking",
+   "mirrored" : false,
+   "name" : "Refuelling alignment marking (two converging dark bars with ladder ticks on light field)",
+   "note" : "Bars at z=+-0.25 forward to z=+-0.14 aft; also a small light chevron behind the doors",
+   "position" : [-9.1,1.01,0],
+   "size" : [0.85,0.5],
+   "source" : "photo-top-c04",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "intake-louvres",
+   "kind" : "vent",
+   "mirrored" : true,
+   "name" : "Boundary-layer bleed / inlet bypass louvre field, 4 sawtooth rows",
+   "note" : "Flush sawtooth-edged louvres on top of the ducts; rows pitch 0.24 m. Function per general inlet descriptions; ESTIMATED identification.",
+   "outline" : [[-9.538,1.056],[-10.171,1.056],[-10.303,0.91],[-10.185,0.75],[-10.303,0.547],[-10.171,0.372],[-9.538,0.372],[-9.641,0.547],[-9.538,0.692],[-9.641,0.867]],
+   "outlinePlane" : "xz",
+   "position" : [-9.92,0.93,0.71],
+   "size" : [0.77,0.69],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "ecs-exhaust",
+   "kind" : "vent",
+   "mirrored" : true,
+   "name" : "Dark sawtooth-ended exhaust grille behind the canopy",
+   "note" : "Heat-exchanger / bleed exhaust (identification ESTIMATED). Black in shade, bronze in sun (a10, c10).",
+   "outline" : [[-6.671,0.547],[-6.759,0.721],[-7.288,0.721],[-7.259,0.547],[-7.318,0.401],[-7.2,0.314],[-6.759,0.314]],
+   "outlinePlane" : "xz",
+   "position" : [-6.98,0.92,0.56],
+   "size" : [0.6,0.38],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "ecs-exhaust-frame",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Frame panel around exhaust grille",
+   "outline" : [[-6.568,0.634],[-6.7,0.765],[-7.288,0.765],[-7.391,0.634],[-7.318,0.518],[-7.406,0.401],[-7.288,0.27],[-6.7,0.27],[-6.582,0.387],[-6.671,0.518]],
+   "outlinePlane" : "xz",
+   "position" : [-6.98,0.92,0.56],
+   "size" : [0.82,0.48],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "bleed-exit-diamond",
+   "kind" : "vent",
+   "mirrored" : true,
+   "name" : "Diverter boundary-layer bleed exit, parallelogram",
+   "note" : "On the shoulder just behind the inner lip corner",
+   "outline" : [[-5.465,0.983],[-5.759,0.983],[-5.994,0.75],[-5.685,0.75]],
+   "outlinePlane" : "xz",
+   "position" : [-5.72,0.62,0.86],
+   "size" : [0.53,0.24],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "bleed-exit-strip",
+   "kind" : "vent",
+   "mirrored" : true,
+   "name" : "Narrow oblique bleed exit slot",
+   "note" : "42 deg oblique, photo c14",
+   "outline" : [[-6.097,1.564],[-6.229,1.564],[-6.465,1.303],[-6.406,1.215]],
+   "outlinePlane" : "xz",
+   "position" : [-6.32,0.44,1.37],
+   "size" : [0.48,0.12],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "bleed-exit-door",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Panel beside the oblique slot",
+   "outline" : [[-5.774,1.477],[-5.906,1.593],[-5.994,1.593],[-6.465,1.041],[-6.141,1.041]],
+   "outlinePlane" : "xz",
+   "position" : [-6.15,0.42,1.35],
+   "size" : [0.7,0.2],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "spine-exhaust",
+   "kind" : "vent",
+   "mirrored" : false,
+   "name" : "Spine exhaust, pentagon pointing aft",
+   "note" : "Environmental-control exhaust (identification ESTIMATED); pale heat-resistant strip follows to x=-15",
+   "outline" : [[-11.803,0.154],[-12.229,0.154],[-12.406,0],[-12.229,-0.151],[-11.788,-0.151],[-11.847,0]],
+   "outlinePlane" : "xz",
+   "position" : [-12.1,0.93,0],
+   "size" : [0.62,0.29],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "spine-heat-strip",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Pale strip aft of the spine exhaust",
+   "note" : "Between the engine humps",
+   "outline" : [[-12.45,0.28],[-14.85,0.28],[-15.1,0],[-14.85,-0.28],[-12.45,-0.28]],
+   "outlinePlane" : "xz",
+   "position" : [-13.7,0.84,0],
+   "size" : [2.5,0.56],
+   "source" : "photo-top-c04",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "spine-blade",
+   "kind" : "sensor",
+   "mirrored" : false,
+   "name" : "Small triangular fairing on spine",
+   "outline" : [[-11.156,-0.18],[-11.303,-0.035],[-11.45,-0.18]],
+   "outlinePlane" : "xz",
+   "position" : [-11.28,0.99,-0.11],
+   "size" : [0.28,0.13],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "belly-vent-1",
+   "kind" : "vent",
+   "mirrored" : true,
+   "name" : "Large diamond heat-exchanger vent, belly",
+   "outline" : [[-11.26,0.7],[-11.45,0.45],[-11.64,0.58],[-11.45,0.86]],
+   "outlinePlane" : "xz",
+   "position" : [-11.45,-0.665,0.65],
+   "size" : [0.36,0.4],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "belly-vent-2",
+   "kind" : "vent",
+   "mirrored" : true,
+   "name" : "Middle diamond vent, belly",
+   "outline" : [[-11.91,0.57],[-12.03,0.45],[-12.15,0.57],[-12.03,0.69]],
+   "outlinePlane" : "xz",
+   "position" : [-12.03,-0.65,0.57],
+   "size" : [0.24,0.24],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "belly-vent-3",
+   "kind" : "vent",
+   "mirrored" : true,
+   "name" : "Small aft diamond vent, belly",
+   "outline" : [[-12.46,0.64],[-12.55,0.54],[-12.64,0.64],[-12.55,0.74]],
+   "outlinePlane" : "xz",
+   "position" : [-12.55,-0.62,0.64],
+   "size" : [0.18,0.2],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "air-data-probe",
+   "kind" : "probe",
+   "mirrored" : true,
+   "name" : "Air data probe (small L-shaped, each side)",
+   "note" : "Just below the chine; visible in b05/a08 as short horizontal probes",
+   "position" : [-1.95,-0.02,0.64],
+   "size" : [0.22,0.03],
+   "source" : "usaf-3view",
+   "surface" : "nose"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aoa-vanes",
+   "kind" : "sensor",
+   "mirrored" : true,
+   "name" : "Flush lower air-data / sensor windows",
+   "note" : "Dark parallelograms low on the nose (a25, a11). Likely lower-forward AN/AAR-56 windows: identification ESTIMATED",
+   "position" : [-1.93,-0.32,0.36],
+   "size" : [0.17,0.09],
+   "source" : "photo-belly-a25",
+   "surface" : "nose"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aar56-upper-fwd",
+   "kind" : "sensor",
+   "mirrored" : false,
+   "name" : "AN/AAR-56 window ahead of the windscreen",
+   "note" : "Position measured; identification ESTIMATED (six sensors in total are published, the places are not)",
+   "position" : [-2.17,0.72,0],
+   "size" : [0.07,0.07],
+   "source" : "usaf-3view",
+   "surface" : "nose"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aar56-upper-aft",
+   "kind" : "sensor",
+   "mirrored" : false,
+   "name" : "AN/AAR-56 window / light behind the canopy",
+   "note" : "Second dot at x=-6.50, z=+0.14 is probably the upper anti-collision light. Identification ESTIMATED",
+   "position" : [-6.4,1.31,0],
+   "size" : [0.09,0.08],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "aar56-side",
+   "kind" : "sensor",
+   "mirrored" : true,
+   "name" : "AN/AAR-56 side window on the intake trunk",
+   "note" : "Small dark diamond below the chine, forward of the wing root",
+   "position" : [-7.5,0.05,1.89],
+   "size" : [0.16,0.16],
+   "source" : "photo-side-a30",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aperture-fwd-diamond",
+   "kind" : "sensor",
+   "mirrored" : true,
+   "name" : "Dark diamond aperture on the intake belly",
+   "note" : "Behind the lower lip",
+   "outline" : [[-6.32,0.6],[-6.42,0.5],[-6.52,0.6],[-6.42,0.7]],
+   "outlinePlane" : "xz",
+   "position" : [-6.42,-0.735,0.6],
+   "size" : [0.19,0.19],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "cni-wing-le",
+   "kind" : "sensor",
+   "mirrored" : true,
+   "name" : "CNI / AN/ALR-94 aperture tiles in the leading-edge flap (3 per side)",
+   "note" : "Three long tiles nose-to-tip along the LE flap. Labelled positions from a third-party overlay, so treat as ESTIMATED",
+   "position" : [-10.8,0.2,4.5],
+   "size" : [1.1,0.35],
+   "source" : "photo-antennas-a10",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "aperture-wing-root",
+   "kind" : "sensor",
+   "mirrored" : true,
+   "name" : "Parallelogram aperture at the wing root leading edge, upper",
+   "position" : [-9.45,0.42,2.62],
+   "size" : [0.45,0.35],
+   "source" : "photo-antennas-a10",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "aperture-wingtip",
+   "kind" : "sensor",
+   "mirrored" : true,
+   "name" : "Clipped wing-tip antenna aperture",
+   "note" : "Wing tips were clipped for antennas (Wikipedia)",
+   "position" : [-13.6,0.08,6.62],
+   "size" : [0.9,0.3],
+   "source" : "photo-antennas-a10",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "wing-diamond-port",
+   "kind" : "sensor",
+   "mirrored" : false,
+   "name" : "Small dark diamond under the port wing only",
+   "note" : "-Z side only, lower surface",
+   "position" : [-13,0.12,-3.7],
+   "size" : [0.18,0.18],
+   "source" : "photo-belly-a25",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "formation-light-wing",
+   "kind" : "light",
+   "mirrored" : true,
+   "name" : "Formation strip light, wing upper surface",
+   "note" : "Pale yellow-green strip parallel to the aileron hinge line",
+   "outline" : [[-13.597,5.839],[-13.759,5.839],[-13.921,5.257],[-13.759,5.257]],
+   "outlinePlane" : "xz",
+   "position" : [-13.76,0.13,5.55],
+   "size" : [0.62,0.1],
+   "source" : "usaf-3view",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "formation-light-fin",
+   "kind" : "light",
+   "mirrored" : true,
+   "name" : "Formation strip light, fin outer face",
+   "note" : "Parallel to the fin leading edge",
+   "outline" : [[-14.684,3.171],[-14.847,3.171],[-14.492,2.317],[-14.299,2.317]],
+   "outlinePlane" : "xy",
+   "position" : [-14.55,2.75,2.68],
+   "size" : [0.92,0.13],
+   "source" : "usaf-3view",
+   "surface" : "tail"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "formation-light-nose",
+   "kind" : "light",
+   "mirrored" : true,
+   "name" : "Formation strip light below the chine",
+   "note" : "Yellow strip next to the three-digit serial; +-0.1 m",
+   "position" : [-3.54,0.17,0.8],
+   "size" : [0.38,0.06],
+   "source" : "photo-nosegear-c14",
+   "surface" : "nose"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "nav-light-upper",
+   "kind" : "light",
+   "mirrored" : true,
+   "name" : "Navigation light, wing-tip upper",
+   "note" : "Port red, starboard green (a25). Parallelogram lens",
+   "outline" : [[-13.097,6.202],[-13.288,6.42],[-13.538,6.42],[-13.376,6.202]],
+   "outlinePlane" : "xz",
+   "position" : [-13.32,0.1,6.31],
+   "size" : [0.28,0.2],
+   "source" : "usaf-3view",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "nav-light-lower",
+   "kind" : "light",
+   "mirrored" : true,
+   "name" : "Navigation light, wing-tip lower",
+   "note" : "Port red, starboard green",
+   "position" : [-13.34,0.06,6.33],
+   "size" : [0.28,0.2],
+   "source" : "photo-belly-a25",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "anti-collision-upper",
+   "kind" : "light",
+   "mirrored" : false,
+   "name" : "Upper anti-collision light",
+   "note" : "Dot measured; identification ESTIMATED",
+   "position" : [-6.5,1.29,0.14],
+   "size" : [0.08,0.08],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "anti-collision-lower",
+   "kind" : "light",
+   "mirrored" : false,
+   "name" : "Lower anti-collision light",
+   "note" : "Small blister on lower centreline at x~-11.4",
+   "position" : [-11.55,-0.7,0],
+   "size" : [0.12,0.1],
+   "source" : "photo-belly-a02",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "wing-access-parallelogram",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Small parallelogram at the aileron/flaperon split",
+   "outline" : [[-13.641,4.53],[-13.832,4.53],[-13.891,4.327],[-13.729,4.327]],
+   "outlinePlane" : "xz",
+   "position" : [-13.74,0.22,4.43],
+   "size" : [0.2,0.2],
+   "source" : "usaf-3view",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "arrestor-hook-fairing",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Arresting hook fairing on the lower centreline",
+   "note" : "Pointed ends, faceted boat shape, forward tip x=-14.03",
+   "outline" : [[-14.03,0],[-14.55,0.17],[-16.35,0.17],[-16.95,0.05],[-16.95,-0.05],[-16.35,-0.17],[-14.55,-0.17]],
+   "outlinePlane" : "xz",
+   "position" : [-15.4,-0.2,0],
+   "size" : [2.85,0.34],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "centre-stinger",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Flat centre stinger between the nozzles",
+   "note" : "Pointed aft end x=-17.57",
+   "outline" : [[-16.38,0.165],[-17.44,0.15],[-17.57,0],[-17.44,-0.15],[-16.38,-0.165]],
+   "outlinePlane" : "xz",
+   "position" : [-16.95,0.21,0],
+   "size" : [1.25,0.3],
+   "source" : "photo-belly-a25",
+   "surface" : "tail"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "nozzle-joint-upper",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Sawtooth joint between airframe and nozzle, upper",
+   "note" : "W-shaped, two teeth per nozzle",
+   "outline" : [[-15.318,1.332],[-15.729,0.954],[-15.465,0.678],[-15.729,0.445],[-15.318,-0.006]],
+   "outlinePlane" : "xz",
+   "position" : [-15.55,0.79,0.65],
+   "size" : [0.45,0.97],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "nozzle-joint-lower",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Sawtooth joint between airframe and nozzle, lower",
+   "outline" : [[-15.42,1.13],[-15.69,0.92],[-15.47,0.68],[-15.69,0.42],[-15.45,0.17]],
+   "outlinePlane" : "xz",
+   "position" : [-15.6,-0.32,0.65],
+   "size" : [0.24,0.97],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aft-tile-upper",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Sawtooth tile band ahead of the nozzle, upper",
+   "outline" : [[-15.082,1.303],[-14.803,0.968],[-15.082,0.634],[-14.803,0.314],[-15.082,-0.006]],
+   "outlinePlane" : "xz",
+   "position" : [-14.95,0.89,0.65],
+   "size" : [0.35,0.97],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "boom-actuator-bulge",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Stabilator actuator bulge along the boom",
+   "note" : "Upper and lower",
+   "position" : [-16.6,0.38,1.55],
+   "size" : [2.3,0.45],
+   "source" : "photo-belly-a25",
+   "surface" : "tail"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aileron-actuator-fairing",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Aileron actuator fairing under the wing",
+   "note" : "Teardrop, ~0.15 m deep (depth estimated)",
+   "outline" : [[-13.05,4.95],[-13.6,5.1],[-14.4,5.1],[-14.8,4.93],[-14.4,4.76],[-13.6,4.76]],
+   "outlinePlane" : "xz",
+   "position" : [-13.95,0.05,4.93],
+   "size" : [1.75,0.34],
+   "source" : "photo-belly-a25",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "flaperon-actuator-fairing",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Flaperon actuator fairing under the wing",
+   "note" : "Teardrop",
+   "outline" : [[-13.75,2.42],[-14.2,2.6],[-14.8,2.58],[-15,2.42],[-14.8,2.26],[-14.2,2.24]],
+   "outlinePlane" : "xz",
+   "position" : [-14.4,0.12,2.42],
+   "size" : [1.25,0.36],
+   "source" : "photo-belly-a25",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "radome-joint",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Radome joint",
+   "note" : "Station about x=-1.0 (belly) to x=-1.35 (top); sawtooth step about 0.15 m on the upper side; paint tone changes here",
+   "position" : [-1.2,0.09,0.505],
+   "size" : [0.02,1],
+   "source" : "photo-nosegear-c14",
+   "surface" : "nose"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "canopy-frame-front",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Canopy frame, pointed front with sawtooth bow",
+   "note" : "Shallow W seen from the front (b01)",
+   "position" : [-2.5,0.8,0],
+   "size" : [0.42,0.8],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "canopy-frame-rear",
+   "kind" : "panel",
+   "mirrored" : false,
+   "name" : "Canopy frame, pointed rear",
+   "outline" : [[-5.376,0.503],[-5.818,-0.006],[-5.376,-0.5]],
+   "outlinePlane" : "xz",
+   "position" : [-5.6,1.3,0],
+   "size" : [0.45,1],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "forward-avionics-panel",
+   "kind" : "hatch",
+   "mirrored" : true,
+   "name" : "Forward avionics bay panel, fastened, below the windscreen",
+   "note" : "Pointed ends, one internal sawtooth split; close fastener rows",
+   "position" : [-2.05,0.45,0.52],
+   "size" : [1.05,0.33],
+   "source" : "photo-nosegear-c14",
+   "surface" : "nose"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "lower-side-equipment-door",
+   "kind" : "hatch",
+   "mirrored" : true,
+   "name" : "Large lower side equipment door",
+   "note" : "Front edge zigzag at x=-2.7; three bays with fastener rows (c14)",
+   "outline" : [[-2.835,0.03],[-3.546,0.091],[-4.287,0.137],[-4.997,0.137],[-5.323,-0.366],[-4.79,-0.412],[-4.524,-0.61],[-2.687,-0.442],[-2.85,-0.274],[-2.731,-0.122]],
+   "outlinePlane" : "xy",
+   "position" : [-3.85,-0.14,0.7],
+   "size" : [2.3,0.52],
+   "source" : "usaf-3view",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "probe-panel",
+   "kind" : "hatch",
+   "mirrored" : true,
+   "name" : "Panel around the air-data probe",
+   "position" : [-1.85,-0.13,0.58],
+   "size" : [0.8,0.32],
+   "source" : "photo-nosegear-c14",
+   "surface" : "nose"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "dorsal-side-panel",
+   "kind" : "hatch",
+   "mirrored" : true,
+   "name" : "Fastened panel below the aft canopy sill",
+   "note" : "Carries the rescue triangle marking",
+   "position" : [-5.35,0.78,0.72],
+   "size" : [2.1,0.35],
+   "source" : "photo-nosegear-c14",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "fasteners-canopy-sill",
+   "kind" : "fastener-row",
+   "mirrored" : true,
+   "name" : "Fastener row along the dorsal side panel",
+   "note" : "Pitch about 55 mm",
+   "position" : [-5.35,0.9,0.65],
+   "size" : [2.1,0.02],
+   "source" : "photo-nosegear-c14",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "fasteners-equipment-door",
+   "kind" : "fastener-row",
+   "mirrored" : true,
+   "name" : "Fastener rows on the lower side equipment door",
+   "note" : "Pitch about 170 mm",
+   "position" : [-3.85,-0.14,0.7],
+   "size" : [2.3,0.02],
+   "source" : "photo-nosegear-c14",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "intake-lip-edge",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Intake lip edge treatment band",
+   "note" : "Lighter band ~0.2 m wide around the lip",
+   "position" : [-5.7,-0.2,1.5],
+   "size" : [1.6,0.22],
+   "source" : "photo-front-b05",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "aft-access-hexagon",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Hexagonal access panel, lower aft of main gear",
+   "outline" : [[-12.5,1.63],[-12.58,1.73],[-12.78,1.73],[-12.86,1.63],[-12.78,1.53],[-12.58,1.53]],
+   "outlinePlane" : "xz",
+   "position" : [-12.68,0.02,1.63],
+   "size" : [0.33,0.2],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "major-joint-aft-fuselage",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Transverse sawtooth joint ahead of the engine bay, lower",
+   "note" : "Diagonal lines at 42 deg; engine access doors aft of it to x=-15.0",
+   "position" : [-13,-0.55,0.65],
+   "size" : [0.6,1.3],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "engine-access-door-lower",
+   "kind" : "hatch",
+   "mirrored" : true,
+   "name" : "Engine bay access door, lower",
+   "note" : "Aft end is the hexagon tile band",
+   "position" : [-14.1,-0.5,0.7],
+   "size" : [1.9,0.95],
+   "source" : "photo-belly-a25",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "wing-body-joint",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Wing-to-body joint, upper",
+   "note" : "Straight chordwise line from x=-9.75 to x=-13.2 at z=1.93; forward end turns outboard in a 42 deg zigzag to the flap root",
+   "position" : [-11.5,0.5,1.93],
+   "size" : [3.9,0.02],
+   "source" : "usaf-3view",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "le-flap-hinge",
+   "kind" : "panel",
+   "mirrored" : true,
+   "name" : "Leading-edge flap hinge line",
+   "outline" : [[-9.272,2.49],[-13.135,6.78]],
+   "outlinePlane" : "xz",
+   "position" : [-11.2,0.2,4.63],
+   "size" : [5.8,0.02],
+   "source" : "usaf-3view",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "insignia-wing-upper",
+   "kind" : "marking",
+   "mirrored" : false,
+   "name" : "National insignia, upper surface of port wing",
+   "note" : "Low-visibility outline/two-tone; bars run spanwise square to flight or at ~45 deg, see c04/a10. Disc ~0.6 m",
+   "position" : [-12.8,0.18,-5.15],
+   "size" : [1.15,0.6],
+   "source" : "photo-top-c04",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "insignia-wing-lower",
+   "kind" : "marking",
+   "mirrored" : false,
+   "name" : "National insignia, lower surface of starboard wing",
+   "note" : "Dark grey, rotated about 45 deg",
+   "position" : [-12.75,0.12,5.15],
+   "size" : [1.15,0.6],
+   "source" : "photo-belly-a25",
+   "surface" : "wing"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "insignia-aft-body",
+   "kind" : "marking",
+   "mirrored" : true,
+   "name" : "Small insignia on lower aft body",
+   "note" : "Partly hidden from the side",
+   "position" : [-12.95,0,1.55],
+   "size" : [0.45,0.22],
+   "source" : "photo-bay-a11",
+   "surface" : "lower"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "unit-badge-intake",
+   "kind" : "marking",
+   "mirrored" : true,
+   "name" : "Unit badge place on the intake side",
+   "note" : "Use a fictional or blank badge",
+   "position" : [-6.9,-0.25,1.68],
+   "size" : [0.55,0.55],
+   "source" : "photo-side-a30",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "nose-number",
+   "kind" : "marking",
+   "mirrored" : true,
+   "name" : "Three-digit number place",
+   "note" : "Fictional digits",
+   "position" : [-3.05,0.14,0.78],
+   "size" : [0.28,0.12],
+   "source" : "photo-nosegear-c14",
+   "surface" : "nose"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "tail-code",
+   "kind" : "marking",
+   "mirrored" : true,
+   "name" : "Tail code place, fin outer face",
+   "note" : "Two letters; use a generic or fictional code",
+   "position" : [-14.75,1.75,2.15],
+   "size" : [0.9,0.42],
+   "source" : "photo-rear34-c10",
+   "surface" : "tail"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "tail-serial",
+   "kind" : "marking",
+   "mirrored" : true,
+   "name" : "Serial number place, fin outer face",
+   "note" : "Fictional serial",
+   "position" : [-14.95,1.25,1.88],
+   "size" : [0.75,0.22],
+   "source" : "photo-rear34-c10",
+   "surface" : "tail"
+  },
+  {
+   "confidence" : "measured",
+   "id" : "rescue-triangle",
+   "kind" : "marking",
+   "mirrored" : true,
+   "name" : "Rescue / ejection-seat triangle",
+   "position" : [-5.45,0.8,0.71],
+   "size" : [0.22,0.2],
+   "source" : "photo-nosegear-c14",
+   "surface" : "side"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "walkway-shoulder",
+   "kind" : "walkway",
+   "mirrored" : true,
+   "name" : "Walkway area on the upper shoulder, inboard of the wing joint",
+   "note" : "No printed boundary was visible; use as the zone for light scuffing",
+   "position" : [-9.3,0.75,1.15],
+   "size" : [4.5,0.9],
+   "source" : "photo-top-c04",
+   "surface" : "upper"
+  },
+  {
+   "confidence" : "estimated",
+   "id" : "walkway-wing-root",
+   "kind" : "walkway",
+   "mirrored" : true,
+   "name" : "Walkway area on the inner wing",
+   "note" : "As above",
+   "position" : [-11.8,0.4,2.6],
+   "size" : [3.2,1],
+   "source" : "photo-top-c04",
+   "surface" : "wing"
+  }
+ ],
+ "dimensions" : {
+  "airfoilRoot" : {
+   "confidence" : "published",
+   "note" : "Middle character is garbled on the source page; thickness is confirmed by vt-2005",
+   "source" : "aerospaceweb",
+   "value" : "NACA 64A-05.92 (5.92% thick)"
+  },
+  "airfoilTip" : {
+   "confidence" : "published",
+   "source" : "aerospaceweb",
+   "value" : "NACA 64A-04.29 (4.29% thick)"
+  },
+  "aspectRatio" : {
+   "confidence" : "published",
+   "note" : "b^2/S = 2.356 confirms it",
+   "source" : "vt-2005",
+   "value" : 2.357
+  },
+  "bellyGroundClearance" : {
+   "confidence" : "measured",
+   "note" : "Flat belly under the main bay at x=-9",
+   "source" : "usaf-3view",
+   "value" : 0.98
+  },
+  "finTipY" : {
+   "confidence" : "measured",
+   "source" : "usaf-3view",
+   "value" : 3.384
+  },
+  "groundY" : {
+   "confidence" : "measured",
+   "note" : "Ground plane, parallel to the X axis. Fin tip y=3.384 minus 5.08. Raw drawing gives -1.65 if its own 16 ft 5 in height is used.",
+   "source" : "usaf-3view",
+   "value" : -1.695
+  },
+  "height" : {
+   "confidence" : "published",
+   "note" : "16.67 ft; fin tip to ground, gear down",
+   "source" : "usaf-infosheet",
+   "value" : 5.08
+  },
+  "horizontalTailArea" : {
+   "confidence" : "published",
+   "note" : "136 sq ft, both sides",
+   "source" : "vt-2005",
+   "value" : 12.63
+  },
+  "htailLESweepDeg" : {
+   "confidence" : "measured",
+   "source" : "photo-belly-a25",
+   "value" : 42
+  },
+  "htailSpan" : {
+   "confidence" : "published",
+   "note" : "29 ft",
+   "source" : "usaf-infosheet",
+   "value" : 8.84
+  },
+  "htailTESweepDeg" : {
+   "confidence" : "measured",
+   "note" : "Outboard trailing edge; the inboard aft edge runs at +42 (swept like the opposite leading edge)",
+   "source" : "photo-belly-a25",
+   "value" : -17
+  },
+  "length" : {
+   "confidence" : "published",
+   "note" : "62 ft 1 in. Nose tip to aft corner of the stabilators.",
+   "source" : "usaf-infosheet",
+   "value" : 18.92
+  },
+  "mainGearX" : {
+   "confidence" : "measured",
+   "source" : "usaf-3view",
+   "value" : -11.83
+  },
+  "mainTrack" : {
+   "confidence" : "published",
+   "note" : "10.6 ft",
+   "source" : "usaf-infosheet",
+   "value" : 3.23
+  },
+  "mainTyreDiameter" : {
+   "confidence" : "measured",
+   "note" : "+-0.04",
+   "source" : "usaf-3view",
+   "value" : 0.93
+  },
+  "mainTyreWidth" : {
+   "confidence" : "measured",
+   "note" : "+-0.03",
+   "source" : "usaf-3view",
+   "value" : 0.3
+  },
+  "noseGearX" : {
+   "confidence" : "measured",
+   "source" : "usaf-3view",
+   "value" : -5.7
+  },
+  "noseTyreDiameter" : {
+   "confidence" : "measured",
+   "note" : "+-0.04",
+   "source" : "usaf-3view",
+   "value" : 0.6
+  },
+  "noseTyreWidth" : {
+   "confidence" : "estimated",
+   "source" : "photo-front-a08",
+   "value" : 0.2
+  },
+  "nozzleVectorDeg" : {
+   "confidence" : "published",
+   "note" : "Plus and minus, pitch only",
+   "source" : "pw-f119",
+   "value" : 20
+  },
+  "planAlignmentAnglesDeg" : {
+   "confidence" : "measured",
+   "note" : "Angles of plan-view edges from the lateral (Z) axis; use only these for sawteeth, door ends, lips, tips and tails. Chordwise cuts are at 90.",
+   "source" : "photo-belly-a25",
+   "value" : [42,-42,17,-17]
+  },
+  "span" : {
+   "confidence" : "published",
+   "note" : "44 ft 6 in",
+   "source" : "usaf-infosheet",
+   "value" : 13.56
+  },
+  "taperRatio" : {
+   "confidence" : "published",
+   "note" : "Theoretical trapezoid to the centreline",
+   "source" : "vt-2005",
+   "value" : 0.1685
+  },
+  "verticalTailArea" : {
+   "confidence" : "published",
+   "note" : "178 sq ft, both fins",
+   "source" : "vt-2005",
+   "value" : 16.54
+  },
+  "vtailCantDeg" : {
+   "confidence" : "measured",
+   "note" : "27.9 in front view, 28.0 from plan+side. One web source says 27.",
+   "source" : "usaf-3view",
+   "value" : 28
+  },
+  "vtailLESweepDeg" : {
+   "confidence" : "measured",
+   "note" : "In the plane of the fin. Raw 23.3; 22.9 makes the edge project to exactly 42 deg in plan, as measured (42.4). Side projection 25.6.",
+   "source" : "usaf-3view",
+   "value" : 22.9
+  },
+  "vtailTESweepDeg" : {
+   "confidence" : "measured",
+   "note" : "In fin plane, forward swept. Raw -23.9. Side projection -25.6.",
+   "source" : "usaf-3view",
+   "value" : -22.9
+  },
+  "wheelbase" : {
+   "confidence" : "measured",
+   "note" : "+-0.06 m. No published figure could be opened in this session",
+   "source" : "usaf-3view",
+   "value" : 6.13
+  },
+  "wingAnhedralDeg" : {
+   "confidence" : "published",
+   "note" : "Droop of the leading edge. Positive number = tips lower. 3-view side gives ~3.1",
+   "source" : "vt-2005",
+   "value" : 3.25
+  },
+  "wingArea" : {
+   "confidence" : "published",
+   "note" : "840 sq ft reference area incl. carry-through",
+   "source" : "usaf-infosheet",
+   "value" : 78.04
+  },
+  "wingLESweepDeg" : {
+   "confidence" : "published",
+   "note" : "Measured 41.9 in photo a25",
+   "source" : "vt-2005",
+   "value" : 42
+  },
+  "wingRootTwistDeg" : {
+   "confidence" : "published",
+   "note" : "See conflicts: a 2011 student deck says 5",
+   "source" : "vt-2005",
+   "value" : 0.5
+  },
+  "wingTESweepDeg" : {
+   "confidence" : "published",
+   "note" : "Negative = forward swept. Measured -17 to -17.7",
+   "source" : "vt-2005",
+   "value" : -17
+  },
+  "wingTipTwistDeg" : {
+   "confidence" : "published",
+   "note" : "Wash-out",
+   "source" : "vt-2005",
+   "value" : -3.1
+  }
+ },
+ "frozen" : true,
+ "generated" : "2026-12-22",
+ "photos" : {
+  "antennas" : {
+   "credit" : "Master Sgt. Andy Dunaway",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/7/70/F-22_antennas_3.jpg",
+   "licence" : "Public domain",
+   "note" : "Same photo with numbered aperture boxes (third-party labels, no legend).",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_antennas_3.jpg"
+  },
+  "belly" : {
+   "credit" : "Balon Greyjoy",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/a/a1/F-22_Final_Approach_4.jpg",
+   "licence" : "CC0",
+   "note" : "PRIMARY PLAN MEASUREMENT SOURCE. Nearly orthographic from below, gear in transit; length and span agree to 0.2%.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Final_Approach_4.jpg"
+  },
+  "bellyClean" : {
+   "credit" : "Mark Kent",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/7/7a/F22_Raptor_underside_%284811699982%29.jpg",
+   "licence" : "CC BY-SA 2.0",
+   "note" : "Belly, everything closed, good light: door outlines, vents, actuator fairings.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F22_Raptor_underside_(4811699982).jpg"
+  },
+  "cockpit" : {
+   "credit" : "U.S. Air Force photo by Lisa Carroll",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/c/cd/F-22_cockpit_close-up.jpg",
+   "licence" : "Public domain",
+   "note" : "Canopy and pilot close-up from the side; frame and sill.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_cockpit_close-up.jpg"
+  },
+  "front" : {
+   "credit" : "Sorruno",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/9/9a/F-22_stealth_features_-_front.jpg",
+   "licence" : "Public domain",
+   "note" : "Head-on, gear down. Ignore the red/orange/green overlay arrows. Best for fin cant, intake openings, canopy arch.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_stealth_features_-_front.jpg"
+  },
+  "frontCanopy" : {
+   "credit" : "U.S. Air Force photo by Tech. Sgt. Kevin J. Gruenwald",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/a/a9/F-22_Raptor%2C_head_on_view_-_030709-F-6911G-005.jpg",
+   "licence" : "Public domain",
+   "note" : "Head-on canopy close-up: frame W-shape, upper forebody facets.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor,_head_on_view_-_030709-F-6911G-005.jpg"
+  },
+  "frontClean" : {
+   "credit" : "Valder137",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/2/2e/Lockheed-Martin_F-22A-30-LM_Raptor_05-099_BelowNose_Dawn_SNF_04April2014_%2814399772149%29.jpg",
+   "licence" : "CC BY 2.0",
+   "note" : "Low head-on: nose V-section, chine, lips, diverter gap, gear doors.",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed-Martin_F-22A-30-LM_Raptor_05-099_BelowNose_Dawn_SNF_04April2014_(14399772149).jpg"
+  },
+  "frontThreeQuarter" : {
+   "credit" : "F-22_Raptor.JPG: Master Sgt. Andy Dunaway",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/1/1e/F-22_Raptor_edit1_%28cropped%29.jpg",
+   "licence" : "Public domain",
+   "note" : "High front three-quarter: camouflage patches, edge treatment.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_edit1_(cropped).jpg"
+  },
+  "intake" : {
+   "credit" : "Valder137",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/9/91/Lockheed-Martin_F-22A-30-LM_Raptor_05-099_HeadOn_Dawn_SNF_04April2014_%2814399735529%29.jpg",
+   "licence" : "CC BY 2.0",
+   "note" : "Head-on with both intakes; see also c14 for the side of the lip with a red cover.",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed-Martin_F-22A-30-LM_Raptor_05-099_HeadOn_Dawn_SNF_04April2014_(14399735529).jpg"
+  },
+  "mainGear" : {
+   "credit" : "Don Ramey Logan",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/4/46/F_22_Raptor_Tail_Feathers_photo_Don_Ramey_Logan.jpg",
+   "licence" : "CC BY-SA 4.0",
+   "note" : "Rear quarter on the ground with main gear, stabilator and fin.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F_22_Raptor_Tail_Feathers_photo_Don_Ramey_Logan.jpg"
+  },
+  "mainGearFront" : {
+   "credit" : "Valder137",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/9/91/Lockheed-Martin_F-22A-30-LM_Raptor_05-099_HeadOn_Dawn_SNF_04April2014_%2814399735529%29.jpg",
+   "licence" : "CC BY 2.0",
+   "note" : "Main gear legs and doors from the front.",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed-Martin_F-22A-30-LM_Raptor_05-099_HeadOn_Dawn_SNF_04April2014_(14399735529).jpg"
+  },
+  "noseGear" : {
+   "credit" : "江戸村のとくぞう",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/d/d5/Japanese_-_American_Friendship_Festival_2024%2C_Yokota_Air_Base_F-22_Raptor_e.jpg",
+   "licence" : "CC BY 4.0",
+   "note" : "Forward fuselage and nose gear from starboard: panels, fasteners, probe, strip light, intake rake.",
+   "url" : "https://commons.wikimedia.org/wiki/File:Japanese_-_American_Friendship_Festival_2024,_Yokota_Air_Base_F-22_Raptor_e.jpg"
+  },
+  "nozzle" : {
+   "credit" : "Boevaya mashina",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/1/14/F-22_thrust_vectoring_nozzles_at_SIAF-2022.jpg",
+   "licence" : "CC BY-SA 3.0",
+   "note" : "Both nozzles close-up, flaps drooped: pentagonal flaps, faceted sidewalls, stinger, boom ends.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_thrust_vectoring_nozzles_at_SIAF-2022.jpg"
+  },
+  "rear" : {
+   "credit" : "Senior Airman Kayla Newman/633rd Air Base Wing, US Air Force",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/a/a6/F-22_Raptor_%28rear_view%29_performs_an_aerial_maneuver_%2826618040432%29.jpg",
+   "licence" : "Public domain",
+   "note" : "Rear, from below, main bay open: twin engine humps, nozzle opening, boom section.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_(rear_view)_performs_an_aerial_maneuver_(26618040432).jpg"
+  },
+  "rearThreeQuarter" : {
+   "credit" : "Ronnie Macdonald from Chelmsford, United Kingdom",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/b/bc/Lockheed_Martin_F-22A_Raptor_15_%2828309401925%29.jpg",
+   "licence" : "CC BY 2.0",
+   "note" : "Rear three-quarter on take-off: nozzles, fin inner/outer faces, boom, tail code place.",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_F-22A_Raptor_15_(28309401925).jpg"
+  },
+  "side" : {
+   "credit" : "U.S. Air Force photo by Tech. Sgt. Kevin J. Gruenwald",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/e/eb/F-22_Raptor_taxis%2C_Nellis_AFB_-_070903-F-6911G-024.jpg",
+   "licence" : "Public domain",
+   "note" : "Taxi, near side-on: whole profile, side markings, main gear door sawtooth. Fin top is in frame of the full file.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_taxis,_Nellis_AFB_-_070903-F-6911G-024.jpg"
+  },
+  "sideAlt" : {
+   "credit" : "Tomás Del Coro from Las Vegas, Nevada, USA",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/8/8f/F-22_Raptor_05-4100_TY_95th_Fighter_Squadron_Tyndall_Air_Force_Base_%2840908564700%29.jpg",
+   "licence" : "CC BY-SA 2.0",
+   "note" : "Side view in flight, gear down.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_05-4100_TY_95th_Fighter_Squadron_Tyndall_Air_Force_Base_(40908564700).jpg"
+  },
+  "top" : {
+   "credit" : "wallycacsabre",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/f/f5/Lockheed_Martin_F-22_Raptor_%2819890384089%29.jpg",
+   "licence" : "CC BY 2.0",
+   "note" : "Nearly plan view from above (about 4% foreshortened lengthwise): all upper details, markings, camouflage.",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_F-22_Raptor_(19890384089).jpg"
+  },
+  "topForward" : {
+   "credit" : "U.S. Air Force photo by Staff Sgt. Jacob N. Bailey",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/2/26/USAF_F-22_Raptor_getting_refueled_from_KC-135.jpg",
+   "licence" : "Public domain",
+   "note" : "Tanker view of forward upper fuselage, chines, vents.",
+   "url" : "https://commons.wikimedia.org/wiki/File:USAF_F-22_Raptor_getting_refueled_from_KC-135.jpg"
+  },
+  "topThreeQuarter" : {
+   "credit" : "Clemens Vasters from Viersen, Germany, Germany",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/2/27/2017_911th_Air_Lift_Wing_Open_House_-_Wings_Over_Pittsburgh_Lockheed_Martin_F-22_Raptor_%2826205876438%29.jpg",
+   "licence" : "CC BY 2.0",
+   "note" : "Upper three-quarter: vents, spine, gold canopy, nozzle humps.",
+   "url" : "https://commons.wikimedia.org/wiki/File:2017_911th_Air_Lift_Wing_Open_House_-_Wings_Over_Pittsburgh_Lockheed_Martin_F-22_Raptor_(26205876438).jpg"
+  },
+  "weaponBay" : {
+   "credit" : "Allspamme",
+   "directUrl" : "https://upload.wikimedia.org/wikipedia/commons/a/a4/F-22_Raptor_Internal_Weapons_Bay.jpg",
+   "licence" : "CC BY-SA 3.0",
+   "note" : "Main bays open from below, side bays open, door layout.",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_Internal_Weapons_Bay.jpg"
+  }
+ },
+ "sectionNotes" : "outline = [[z,y]...] right half from top centreline to bottom centreline. Detail outlines carry outlinePlane (xz or xy); non-mirrored port items have negative z. S18 and S19 are closed loops of the boom only. halfWidth is the body only; the wing is cut at z=2.04.",
+ "sections" : [
+  {
+   "chineHalfWidth" : 0,
+   "chineY" : 0,
+   "confidence" : "measured",
+   "halfWidth" : 0,
+   "id" : "S00-nose-tip",
+   "outline" : [[0,0],[0,0]],
+   "shape" : "point (radome apex; use a ~10 mm radius in the mesh)",
+   "source" : "usaf-3view",
+   "x" : 0,
+   "yBottom" : 0,
+   "yTop" : 0
+  },
+  {
+   "chineHalfWidth" : 0.285,
+   "chineY" : 0.038,
+   "confidence" : "measured",
+   "halfWidth" : 0.285,
+   "id" : "S01",
+   "note" : "width, chine height, top and bottom measured (belly photo + 3-view side); curve between them fitted to front photos b01/b05/a08 (estimated curvature)",
+   "outline" : [[0,0.27],[0.071,0.254],[0.137,0.213],[0.194,0.159],[0.243,0.099],[0.285,0.038],[0.243,-0.021],[0.188,-0.085],[0.131,-0.139],[0.068,-0.182],[0,-0.203]],
+   "shape" : "chined radome: domed upper half, slightly V-ed lower half meeting at a sharp side chine",
+   "source" : "photo-belly-a25",
+   "x" : -0.5,
+   "yBottom" : -0.203,
+   "yTop" : 0.27
+  },
+  {
+   "chineHalfWidth" : 0.505,
+   "chineY" : 0.09,
+   "confidence" : "measured",
+   "halfWidth" : 0.505,
+   "id" : "S02",
+   "note" : "width, chine height, top and bottom measured (belly photo + 3-view side); curve between them fitted to front photos b01/b05/a08 (estimated curvature)",
+   "outline" : [[0,0.471],[0.126,0.444],[0.242,0.377],[0.343,0.288],[0.429,0.192],[0.505,0.09],[0.429,-0.015],[0.333,-0.134],[0.232,-0.239],[0.121,-0.325],[0,-0.372]],
+   "shape" : "radome joint; chined ellipse, lower half deeper V",
+   "source" : "photo-belly-a25",
+   "x" : -1.2,
+   "yBottom" : -0.372,
+   "yTop" : 0.471
+  },
+  {
+   "chineHalfWidth" : 0.647,
+   "chineY" : 0.158,
+   "confidence" : "measured",
+   "halfWidth" : 0.647,
+   "id" : "S03",
+   "note" : "width, chine height, top and bottom measured (belly photo + 3-view side); curve between them fitted to front photos b01/b05/a08 (estimated curvature)",
+   "outline" : [[0,0.661],[0.162,0.625],[0.311,0.536],[0.44,0.419],[0.55,0.291],[0.647,0.158],[0.55,0.023],[0.427,-0.132],[0.298,-0.272],[0.155,-0.393],[0,-0.467]],
+   "shape" : "forebody; chined, upper dome, lower rounded V",
+   "source" : "photo-belly-a25",
+   "x" : -2,
+   "yBottom" : -0.467,
+   "yTop" : 0.661
+  },
+  {
+   "chineHalfWidth" : 0.725,
+   "chineY" : 0.205,
+   "confidence" : "measured",
+   "halfWidth" : 0.725,
+   "id" : "S04-canopy-front",
+   "note" : "width, chine height, top and bottom measured (belly photo + 3-view side); curve between them fitted to front photos b01/b05/a08 (estimated curvature)",
+   "outline" : [[0,0.855],[0.181,0.801],[0.348,0.681],[0.493,0.53],[0.616,0.369],[0.725,0.205],[0.616,0.053],[0.478,-0.121],[0.333,-0.282],[0.174,-0.425],[0,-0.516]],
+   "shape" : "canopy/windscreen front frame; upper dome, flat-ish flanks to chine",
+   "source" : "photo-belly-a25",
+   "x" : -2.54,
+   "yBottom" : -0.516,
+   "yTop" : 0.855
+  },
+  {
+   "chineHalfWidth" : 0.791,
+   "chineY" : 0.257,
+   "confidence" : "measured",
+   "halfWidth" : 0.791,
+   "id" : "S05",
+   "note" : "width, chine height, top and bottom measured (belly photo + 3-view side); curve between them fitted to front photos b01/b05/a08 (estimated curvature)",
+   "outline" : [[0,1.231],[0.175,1.201],[0.325,1.115],[0.44,0.976],[0.5,0.745],[0.631,0.491],[0.791,0.257],[0.633,0.036],[0.475,-0.165],[0.317,-0.34],[0.158,-0.482],[0,-0.568]],
+   "shape" : "canopy bubble (half-ellipse) on a sill at z=0.50, near-straight sloping flank to chine, lower rounded V",
+   "source" : "photo-belly-a25",
+   "x" : -3.2,
+   "yBottom" : -0.568,
+   "yTop" : 1.231
+  },
+  {
+   "chineHalfWidth" : 0.847,
+   "chineY" : 0.337,
+   "confidence" : "measured",
+   "halfWidth" : 0.847,
+   "id" : "S06-canopy-peak",
+   "note" : "width, chine height, top and bottom measured (belly photo + 3-view side); curve between them fitted to front photos b01/b05/a08 (estimated curvature)",
+   "outline" : [[0,1.593],[0.198,1.548],[0.367,1.422],[0.497,1.219],[0.565,0.88],[0.692,0.598],[0.847,0.337],[0.678,0.076],[0.508,-0.161],[0.339,-0.367],[0.169,-0.535],[0,-0.638]],
+   "shape" : "highest point of canopy; half-ellipse bubble, flank slopes ~40 deg to chine, lower rounded V",
+   "source" : "photo-belly-a25",
+   "x" : -4.23,
+   "yBottom" : -0.638,
+   "yTop" : 1.593
+  },
+  {
+   "chineHalfWidth" : 0.867,
+   "chineY" : 0.382,
+   "confidence" : "measured",
+   "halfWidth" : 0.867,
+   "id" : "S07-ahead-of-intake-lip",
+   "note" : "width, chine height, top and bottom measured (belly photo + 3-view side); curve between them fitted to front photos b01/b05/a08 (estimated curvature)",
+   "outline" : [[0,1.542],[0.194,1.506],[0.361,1.404],[0.488,1.24],[0.555,0.965],[0.696,0.662],[0.867,0.382],[0.694,0.098],[0.52,-0.159],[0.347,-0.384],[0.173,-0.566],[0,-0.677]],
+   "shape" : "last forebody station before the intake lip; widest forebody, chine meets the inner end of the upper lip",
+   "source" : "photo-belly-a25",
+   "x" : -4.8,
+   "yBottom" : -0.677,
+   "yTop" : 1.542
+  },
+  {
+   "chineHalfWidth" : 1.948,
+   "chineY" : 0.247,
+   "confidence" : "measured",
+   "halfWidth" : 1.948,
+   "id" : "S08-behind-intake-lip",
+   "note" : "chine/width/top/bottom and lower corner measured; upper shoulder curve estimated from 3-view front outline and photos. Diverter gap between forebody and trunk is still open below the shoulder here (closes near x=-6.6).",
+   "outline" : [[0,1.338],[0.22,1.31],[0.4,1.2],[0.54,1],[0.66,0.8],[0.85,0.64],[1.15,0.5],[1.55,0.36],[1.948,0.247],[1.72,-0.1],[1.5,-0.42],[1.3,-0.66],[1.18,-0.73],[0.6,-0.73],[0,-0.73]],
+   "shape" : "dorsal hump behind the canopy on a wide flat shoulder, sharp chine, trunk side sloping in ~38 deg, flat belly with a small-radius lower corner",
+   "source" : "usaf-3view",
+   "x" : -6.2,
+   "yBottom" : -0.73,
+   "yTop" : 1.338
+  },
+  {
+   "chineHalfWidth" : 2.042,
+   "chineY" : 0.274,
+   "confidence" : "measured",
+   "halfWidth" : 2.042,
+   "id" : "S09",
+   "note" : "chine/width/top/bottom and lower corner measured; upper shoulder curve estimated from 3-view front outline and photos",
+   "outline" : [[0,1.113],[0.25,1.09],[0.45,1.02],[0.65,0.9],[0.9,0.76],[1.25,0.61],[1.65,0.43],[2.042,0.274],[1.8,-0.06],[1.55,-0.4],[1.36,-0.64],[1.22,-0.73],[0.6,-0.73],[0,-0.73]],
+   "shape" : "as S08 with lower, wider dorsal hump; side weapon bay starts on the sloping side wall",
+   "source" : "usaf-3view",
+   "x" : -7.2,
+   "yBottom" : -0.73,
+   "yTop" : 1.113
+  },
+  {
+   "chineHalfWidth" : 2.16,
+   "chineY" : 0.325,
+   "confidence" : "measured",
+   "halfWidth" : 2.16,
+   "id" : "S10-wing-LE-root",
+   "note" : "chine/width/top/bottom and lower corner measured; upper shoulder curve estimated from 3-view front outline and photos",
+   "outline" : [[0,1.02],[0.3,1.005],[0.57,0.93],[0.85,0.85],[1.15,0.735],[1.45,0.62],[1.81,0.48],[2.16,0.325],[1.92,0],[1.68,-0.3],[1.42,-0.6],[1.27,-0.704],[0.6,-0.704],[0,-0.704]],
+   "shape" : "wing leading edge leaves the chine here; blended upper body, sloping trunk side, flat belly",
+   "source" : "usaf-3view",
+   "x" : -8.545,
+   "yBottom" : -0.704,
+   "yTop" : 1.02
+  },
+  {
+   "chineHalfWidth" : 2.04,
+   "chineY" : 0.335,
+   "confidence" : "measured",
+   "halfWidth" : 2.04,
+   "id" : "S11-mid-fuselage-weapon-bays",
+   "note" : "chine/width/top/bottom and lower corner measured; upper shoulder curve estimated from 3-view front outline and photos Wing excluded: outline is cut at the wing-root plane z=2.04.",
+   "outline" : [[0,0.994],[0.3,0.985],[0.57,0.93],[0.85,0.88],[1.15,0.765],[1.45,0.66],[1.81,0.52],[2.04,0.47],[2.04,0.06],[1.84,-0.11],[1.62,-0.3],[1.4,-0.58],[1.25,-0.68],[0.6,-0.68],[0,-0.68]],
+   "shape" : "broad arched top blending into the wing; short vertical cut is the wing root; side bay in sloping wall, main bay in flat belly",
+   "source" : "usaf-3view",
+   "x" : -9.8,
+   "yBottom" : -0.68,
+   "yTop" : 0.994
+  },
+  {
+   "chineHalfWidth" : 2.04,
+   "chineY" : 0.3,
+   "confidence" : "measured",
+   "halfWidth" : 2.04,
+   "id" : "S12-main-gear",
+   "note" : "chine/width/top/bottom and lower corner measured; upper shoulder curve estimated from 3-view front outline and photos Wing excluded: outline is cut at the wing-root plane z=2.04.",
+   "outline" : [[0,0.95],[0.3,0.965],[0.62,0.979],[0.95,0.9],[1.2,0.79],[1.5,0.66],[1.81,0.53],[2.04,0.46],[2.04,0.08],[1.84,-0.08],[1.66,-0.28],[1.42,-0.55],[1.22,-0.66],[0.6,-0.66],[0,-0.66]],
+   "shape" : "as S11; twin engine humps begin (peaks at z=0.62), gear well in lower side corner",
+   "source" : "usaf-3view",
+   "x" : -11.83,
+   "yBottom" : -0.66,
+   "yTop" : 0.979
+  },
+  {
+   "chineHalfWidth" : 2.04,
+   "chineY" : 0.28,
+   "confidence" : "estimated",
+   "halfWidth" : 2.04,
+   "id" : "S13-engine-bay-fin-LE",
+   "note" : "engine-hump heights behind the fin leading edge are hidden in the 3-view: upper line ESTIMATED from photos a05, c04, c10. Wing excluded: outline is cut at the wing-root plane z=2.04.",
+   "outline" : [[0,0.86],[0.2,0.88],[0.42,0.95],[0.65,0.978],[0.9,0.92],[1.15,0.8],[1.35,0.66],[1.6,0.55],[2.04,0.45],[2.04,0.14],[1.8,0],[1.5,-0.22],[1.25,-0.45],[0.95,-0.605],[0.6,-0.605],[0.25,-0.57],[0,-0.55]],
+   "shape" : "twin round engine humps with shallow centre valley; fin root at z=1.49; lower corners now well rounded",
+   "source" : "photo-top-c04",
+   "x" : -13.045,
+   "yBottom" : -0.605,
+   "yTop" : 0.978
+  },
+  {
+   "chineHalfWidth" : 2,
+   "chineY" : 0.38,
+   "confidence" : "estimated",
+   "halfWidth" : 2,
+   "id" : "S14-wing-TE-root",
+   "note" : "engine-hump heights behind the fin leading edge are hidden in the 3-view: upper line ESTIMATED from photos a05, c04, c10. Wing excluded: outline is cut at the wing-root plane z=2.04.",
+   "outline" : [[0,0.66],[0.15,0.68],[0.35,0.84],[0.65,0.9],[0.9,0.84],[1.1,0.7],[1.22,0.58],[1.55,0.545],[2,0.47],[2,0.22],[1.6,0.1],[1.3,-0.05],[1.1,-0.28],[0.9,-0.4],[0.65,-0.433],[0.35,-0.38],[0.17,-0.27],[0,-0.27]],
+   "shape" : "two nacelles with a deep valley; tail boom growing on each side; arresting-hook fairing on lower centreline",
+   "source" : "photo-rear-a05",
+   "x" : -14.9,
+   "yBottom" : -0.433,
+   "yTop" : 0.9
+  },
+  {
+   "chineHalfWidth" : 1.96,
+   "chineY" : 0.39,
+   "confidence" : "estimated",
+   "halfWidth" : 1.96,
+   "id" : "S15-nozzle-start",
+   "note" : "engine-hump heights behind the fin leading edge are hidden in the 3-view: upper line ESTIMATED from photos a05, c04, c10",
+   "outline" : [[0,0.55],[0.15,0.57],[0.35,0.73],[0.65,0.8],[0.95,0.72],[1.13,0.6],[1.3,0.565],[1.6,0.55],[1.96,0.44],[1.96,0.32],[1.6,0.21],[1.3,0.16],[1.13,-0.05],[0.95,-0.24],[0.65,-0.32],[0.35,-0.25],[0.16,-0.05],[0,-0.05]],
+   "shape" : "nozzle fairing (sawtooth joint in plan, teeth x=-15.3 to -15.8), boom fully formed outboard",
+   "source" : "photo-rear-a05",
+   "x" : -15.6,
+   "yBottom" : -0.32,
+   "yTop" : 0.8
+  },
+  {
+   "chineHalfWidth" : 1.94,
+   "chineY" : 0.38,
+   "confidence" : "estimated",
+   "halfWidth" : 1.94,
+   "id" : "S16-nozzle-flap-corners",
+   "note" : "engine-hump heights behind the fin leading edge are hidden in the 3-view: upper line ESTIMATED from photos a05, c04, c10",
+   "outline" : [[0,0.42],[0.165,0.42],[0.166,0.56],[0.65,0.64],[1.135,0.56],[1.15,0.52],[1.55,0.555],[1.94,0.42],[1.94,0.34],[1.55,0.21],[1.15,0.24],[1.135,-0.1],[0.65,-0.186],[0.166,-0.1],[0.165,0.02],[0,0.02]],
+   "shape" : "rectangular 2-D nozzle with slightly crowned upper and lower flaps, between centre stinger (z<0.165) and tail boom (z>1.135)",
+   "source" : "photo-nozzle-a07",
+   "x" : -16.38,
+   "yBottom" : -0.186,
+   "yTop" : 0.64
+  },
+  {
+   "chineHalfWidth" : 0.15,
+   "chineY" : 0.28,
+   "confidence" : "estimated",
+   "halfWidth" : 0.15,
+   "id" : "S17-nozzle-end",
+   "note" : "heights estimated from a07/c10; widths measured from a25. The separate boom section at this x equals S18 outline.",
+   "outline" : [[0,0.36],[0.12,0.36],[0.15,0.28],[0.15,0.14],[0.12,0.06],[0,0.06]],
+   "shape" : "CENTRE STINGER only at this station (nozzle flap tips end here: upper tip y=0.42, lower tip y=-0.11 at z=0.65); boom is given in S18",
+   "source" : "photo-nozzle-a07",
+   "x" : -16.82,
+   "yBottom" : 0.06,
+   "yTop" : 0.36
+  },
+  {
+   "chineHalfWidth" : 1.95,
+   "chineY" : 0.4,
+   "closedLoop" : true,
+   "confidence" : "measured",
+   "halfWidth" : 1.95,
+   "id" : "S18-boom-aft",
+   "note" : "plan width measured (a25), height of bulge from 3-view side; exact lens curve estimated",
+   "outline" : [[1.15,0.38],[1.3,0.48],[1.55,0.52],[1.8,0.46],[1.95,0.4],[1.95,0.37],[1.8,0.3],[1.55,0.23],[1.3,0.28]],
+   "shape" : "TAIL BOOM only, closed loop (right side), lens shaped with bulge for the stabilator actuator",
+   "source" : "usaf-3view",
+   "x" : -17.44,
+   "yBottom" : 0.23,
+   "yTop" : 0.52
+  },
+  {
+   "chineHalfWidth" : 1.92,
+   "chineY" : 0.385,
+   "closedLoop" : true,
+   "confidence" : "measured",
+   "halfWidth" : 1.92,
+   "id" : "S19-boom-end",
+   "outline" : [[1.82,0.38],[1.87,0.4],[1.92,0.385],[1.92,0.375],[1.87,0.355]],
+   "shape" : "TAIL BOOM tip only, closed loop, thins to an edge aligned with the stabilator lower-aft edge",
+   "source" : "usaf-3view",
+   "x" : -18.05,
+   "yBottom" : 0.355,
+   "yTop" : 0.4
+  }
+ ],
+ "sources" : [
+  {
+   "id" : "usaf-infosheet",
+   "licence" : "Public domain",
+   "title" : "F-22 Raptor info (USAF/Lockheed Martin sheet F06-17367)",
+   "type" : "operator sheet",
+   "url" : "https://commons.wikimedia.org/wiki/File:F22_Raptor_info.jpg",
+   "usedFor" : "length, span, height, area, tail span, track; cross-check"
+  },
+  {
+   "id" : "usaf-3view",
+   "licence" : "Public domain",
+   "title" : "Lockheed Martin F-22A Raptor 3-view line drawing (U.S. Air Force)",
+   "type" : "three-view drawing",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_F-22A_Raptor_3-view_line_drawing.jpg",
+   "usedFor" : "side profile, front view, fins, upper details, gear"
+  },
+  {
+   "id" : "vt-2005",
+   "licence" : "not stated",
+   "title" : "Virginia Tech AOE student study F22S05.pdf",
+   "type" : "university",
+   "url" : "https://archive.aoe.vt.edu/mason/Mason_f/F22S05.pdf",
+   "usedFor" : "sweeps, taper, AR, anhedral, twist, thickness, tail areas, control areas"
+  },
+  {
+   "id" : "vt-2011",
+   "licence" : "not stated",
+   "title" : "Virginia Tech AOE student study F22Spr11.pdf",
+   "type" : "university",
+   "url" : "https://archive.aoe.vt.edu/mason/Mason_f/F22Spr11.pdf",
+   "usedFor" : "cross-check, conflicts"
+  },
+  {
+   "id" : "vt-2009",
+   "licence" : "not stated",
+   "title" : "Virginia Tech AOE student study F22Spr09.pdf",
+   "type" : "university",
+   "url" : "https://archive.aoe.vt.edu/mason/Mason_f/F22Spr09.pdf",
+   "usedFor" : "conflicts only"
+  },
+  {
+   "id" : "aerospaceweb",
+   "licence" : "not stated",
+   "title" : "Aerospaceweb F-22",
+   "type" : "encyclopedia",
+   "url" : "https://aerospaceweb.org/aircraft/fighter/f22/",
+   "usedFor" : "airfoils; rejected height and area"
+  },
+  {
+   "id" : "wikipedia",
+   "licence" : "CC BY-SA 4.0",
+   "title" : "Lockheed Martin F-22 Raptor",
+   "type" : "encyclopedia",
+   "url" : "https://en.wikipedia.org/wiki/Lockheed_Martin_F-22_Raptor",
+   "usedFor" : "bay layout, gun place, sensors, sweep, variant differences"
+  },
+  {
+   "id" : "pw-f119",
+   "licence" : "not stated",
+   "title" : "Pratt & Whitney F119 product page",
+   "type" : "manufacturer",
+   "url" : "https://www.rtx.com/prattwhitney/products/military-engines/f119",
+   "usedFor" : "nozzle vector range (read through a search summary, page itself not opened)"
+  },
+  {
+   "id" : "finescale-colours",
+   "licence" : "not stated",
+   "title" : "FineScale Modeler forum, F-22 colours",
+   "type" : "hobby",
+   "url" : "https://forum.finescale.com/t/correct-colors-for-an-f-22-raptor/191900",
+   "usedFor" : "FS colour numbers (read through a search summary)"
+  },
+  {
+   "id" : "none",
+   "licence" : "",
+   "title" : "No source: modelling assumption",
+   "type" : "assumption",
+   "url" : "",
+   "usedFor" : "values marked estimated"
+  },
+  {
+   "id" : "photo-antennas-a10",
+   "licence" : "Public domain",
+   "title" : "File:F-22_antennas_3.jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_antennas_3.jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-b23",
+   "licence" : "Public domain",
+   "title" : "File:F-22_Raptor_-_091201-F-3140L-924.jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_-_091201-F-3140L-924.jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-bay-a11",
+   "licence" : "CC BY-SA 3.0",
+   "title" : "File:F-22_Raptor_Internal_Weapons_Bay.jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_Internal_Weapons_Bay.jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-belly-a02",
+   "licence" : "CC BY-SA 2.0",
+   "title" : "File:F22_Raptor_underside_(4811699982).jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F22_Raptor_underside_(4811699982).jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-belly-a25",
+   "licence" : "CC0",
+   "title" : "File:F-22_Final_Approach_4.jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Final_Approach_4.jpg",
+   "usedFor" : "plan outline, belly details"
+  },
+  {
+   "id" : "photo-front-a08",
+   "licence" : "Public domain",
+   "title" : "File:F-22_stealth_features_-_front.jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_stealth_features_-_front.jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-front-b05",
+   "licence" : "CC BY 2.0",
+   "title" : "File:Lockheed-Martin_F-22A-30-LM_Raptor_05-099_BelowNose_Dawn_SNF_04April2014_(14399772149).jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed-Martin_F-22A-30-LM_Raptor_05-099_BelowNose_Dawn_SNF_04April2014_(14399772149).jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-nosegear-c14",
+   "licence" : "CC BY 4.0",
+   "title" : "File:Japanese_-_American_Friendship_Festival_2024,_Yokota_Air_Base_F-22_Raptor_e.jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:Japanese_-_American_Friendship_Festival_2024,_Yokota_Air_Base_F-22_Raptor_e.jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-nozzle-a07",
+   "licence" : "CC BY-SA 3.0",
+   "title" : "File:F-22_thrust_vectoring_nozzles_at_SIAF-2022.jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_thrust_vectoring_nozzles_at_SIAF-2022.jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-rear-a05",
+   "licence" : "Public domain",
+   "title" : "File:F-22_Raptor_(rear_view)_performs_an_aerial_maneuver_(26618040432).jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_(rear_view)_performs_an_aerial_maneuver_(26618040432).jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-rear34-c10",
+   "licence" : "CC BY 2.0",
+   "title" : "File:Lockheed_Martin_F-22A_Raptor_15_(28309401925).jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_F-22A_Raptor_15_(28309401925).jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-side-a30",
+   "licence" : "Public domain",
+   "title" : "File:F-22_Raptor_taxis,_Nellis_AFB_-_070903-F-6911G-024.jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:F-22_Raptor_taxis,_Nellis_AFB_-_070903-F-6911G-024.jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-top-c04",
+   "licence" : "CC BY 2.0",
+   "title" : "File:Lockheed_Martin_F-22_Raptor_(19890384089).jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_F-22_Raptor_(19890384089).jpg",
+   "usedFor" : "shape and detail checks"
+  },
+  {
+   "id" : "photo-top-c16",
+   "licence" : "CC BY 2.0",
+   "title" : "File:2017_911th_Air_Lift_Wing_Open_House_-_Wings_Over_Pittsburgh_Lockheed_Martin_F-22_Raptor_(26205876438).jpg",
+   "type" : "photo",
+   "url" : "https://commons.wikimedia.org/wiki/File:2017_911th_Air_Lift_Wing_Open_House_-_Wings_Over_Pittsburgh_Lockheed_Martin_F-22_Raptor_(26205876438).jpg",
+   "usedFor" : "shape and detail checks"
+  }
+ ],
+ "surfaces" : {
+  "aileron" : {
+   "outline" : {
+    "confidence" : "measured",
+    "note" : "Area 2.7% of S against 2.5% published",
+    "source" : "usaf-3view",
+    "value" : [[-13.83,5.92],[-14.61,5.92],[-15.026,4.56],[-14.246,4.56]]
+   }
+  },
+  "canopy" : {
+   "glassLowerEdge" : {
+    "confidence" : "measured",
+    "note" : "Transparency edge inside the frame",
+    "source" : "usaf-3view",
+    "value" : [[-2.54,0.9,0],[-2.77,0.82,0.255],[-3.41,0.87,0.42],[-4.14,0.97,0.475],[-4.8,1.07,0.45],[-5.23,1.16,0.385],[-5.46,1.4,0.1],[-5.55,1.38,0]]
+   },
+   "notes" : {
+    "confidence" : "measured",
+    "source" : "photo-b23",
+    "value" : "One-piece frameless bubble, no windscreen bow. Hinged at the rear, opens upward."
+   },
+   "peak" : {
+    "confidence" : "measured",
+    "source" : "usaf-3view",
+    "value" : [-4.23,1.595]
+   },
+   "side" : {
+    "confidence" : "measured",
+    "note" : "Outer mould line on the centreline",
+    "source" : "usaf-3view",
+    "value" : [[-2.539,0.854],[-2.657,0.915],[-2.805,1.006],[-2.953,1.095],[-3.25,1.259],[-3.546,1.415],[-3.842,1.537],[-3.99,1.573],[-4.138,1.595],[-4.287,1.598],[-4.435,1.588],[-4.731,1.552],[-5.027,1.509],[-5.323,1.451],[-5.457,1.409],[-5.708,1.357]]
+   },
+   "sill" : {
+    "confidence" : "measured",
+    "note" : "Lower/outer edge of the frame, right side, front to rear",
+    "source" : "usaf-3view",
+    "value" : [[-2.35,0.8,0],[-2.76,0.677,0.4],[-3.41,0.755,0.53],[-4.14,0.857,0.565],[-4.73,0.95,0.555],[-5.41,1.05,0.505],[-5.71,1.357,0.1],[-5.82,1.355,0]]
+   }
+  },
+  "chineLine" : {
+   "confidence" : "measured",
+   "note" : "z from a25, y from the 3-view side. Sharp edge all the way; from x=-4.82 to -5.75 it is the upper intake lip.",
+   "source" : "photo-belly-a25",
+   "value" : [[0,0,0],[-0.29,0.02,0.185],[-0.59,0.045,0.327],[-0.88,0.07,0.428],[-1.17,0.088,0.5],[-1.77,0.137,0.612],[-2.36,0.19,0.7],[-2.95,0.238,0.77],[-3.55,0.284,0.815],[-4.14,0.33,0.843],[-4.6,0.366,0.862],[-4.82,0.384,0.868],[-5.2,0.3,1.291],[-5.75,0.205,1.905],[-6.2,0.247,1.945],[-6.8,0.262,2.004],[-7.5,0.285,2.071],[-8,0.297,2.116],[-8.545,0.325,2.16]]
+  },
+  "flaperon" : {
+   "outline" : {
+    "confidence" : "measured",
+    "note" : "Area 6.6% of S against 6.5% published. Inboard end cut parallel to stabilator LE.",
+    "source" : "usaf-3view",
+    "value" : [[-13.852,4.54],[-15.032,4.54],[-15.556,2.825],[-14.85,2.04],[-14.616,2.04]]
+   }
+  },
+  "htail" : {
+   "outline" : {
+    "confidence" : "measured",
+    "note" : "Root LE, tip LE, tip TE, aft corner, root TE. Whole surface moves.",
+    "source" : "photo-belly-a25",
+    "value" : [[-15,2.04],[-17.143,4.42],[-18.422,4.42],[-18.92,2.79],[-18.13,1.92]]
+   },
+   "pivotX" : {
+    "confidence" : "estimated",
+    "note" : "Middle of the actuator bulge on the boom",
+    "source" : "photo-belly-a25",
+    "value" : -16.75
+   },
+   "pivotZ" : {
+    "confidence" : "estimated",
+    "source" : "photo-belly-a25",
+    "value" : 2
+   },
+   "thicknessRatio" : {
+    "confidence" : "estimated",
+    "source" : "none",
+    "value" : 0.045
+   },
+   "y" : {
+    "confidence" : "measured",
+    "source" : "usaf-3view",
+    "value" : 0.39
+   }
+  },
+  "intake" : {
+   "diverterGap" : {
+    "confidence" : "estimated",
+    "note" : "Gap between forebody side and inner lip, ~0.10 at the top, ~0.20 at the bottom; closes near x=-6.6",
+    "source" : "photo-front-b05",
+    "value" : 0.16
+   },
+   "ductDepth" : {
+    "confidence" : "estimated",
+    "note" : "Visual depth to model before going black; the real duct is a serpentine that hides the engine face",
+    "source" : "none",
+    "value" : 3
+   },
+   "lipCorners" : {
+    "confidence" : "measured",
+    "note" : "Order: upper inner, upper outer, lower outer, lower inner. +-0.05 m. Corners rounded: about 0.10 m radius at the lower outer, small at the others.",
+    "source" : "photo-belly-a25",
+    "value" : [[-4.86,0.37,0.9],[-5.72,0.2,1.86],[-6.1,-0.69,1.2],[-5.44,-0.55,0.45]]
+   },
+   "lipThickness" : {
+    "confidence" : "estimated",
+    "note" : "Sharp edge; wall grows to ~0.2 m visible frame",
+    "source" : "photo-front-b05",
+    "value" : 0.03
+   },
+   "rakeNotes" : {
+    "confidence" : "measured",
+    "source" : "usaf-3view",
+    "value" : "Upper lip swept 42 deg in plan. Inner lip edge runs aft and inward going down (4.86->5.44), outer edge aft going down (5.72->6.10). In side view the opening is a parallelogram raked aft ~40 deg from vertical at both edges. In front view the opening is a parallelogram whose side walls slope about 35 deg."
+   }
+  },
+  "leadingEdgeFlap" : {
+   "maxDeflectionDeg" : {
+    "confidence" : "estimated",
+    "note" : "Not sourced; use for the toggle only",
+    "source" : "none",
+    "value" : 35
+   },
+   "outline" : {
+    "confidence" : "measured",
+    "note" : "Constant 0.43 m streamwise chord, runs to the tip",
+    "source" : "usaf-3view",
+    "value" : [[-8.842,2.49],[-12.705,6.78],[-13.135,6.78],[-9.272,2.49]]
+   }
+  },
+  "nozzle" : {
+   "centreY" : {
+    "confidence" : "estimated",
+    "source" : "usaf-3view",
+    "value" : 0.155
+   },
+   "centreZ" : {
+    "confidence" : "measured",
+    "source" : "photo-belly-a25",
+    "value" : 0.65
+   },
+   "exitHeight" : {
+    "confidence" : "estimated",
+    "note" : "Between flap tips at rest",
+    "source" : "photo-rear-a05",
+    "value" : 0.53
+   },
+   "exitWidth" : {
+    "confidence" : "measured",
+    "source" : "photo-belly-a25",
+    "value" : 0.97
+   },
+   "exitX" : {
+    "confidence" : "measured",
+    "note" : "Flap tips; 3-view side gives -16.99 for the lower tip",
+    "source" : "photo-belly-a25",
+    "value" : -16.82
+   },
+   "flapHingeX" : {
+    "confidence" : "estimated",
+    "source" : "photo-belly-a25",
+    "value" : -15.85
+   },
+   "lowerFlap" : {
+    "confidence" : "measured",
+    "note" : "[x,z]. Heights: hinge y=-0.28 (centre)/-0.10 (edges), corners -0.10, tip -0.11",
+    "source" : "photo-belly-a25",
+    "value" : [[-15.85,0.165],[-16.38,0.165],[-16.82,0.65],[-16.38,1.135],[-15.85,1.135]]
+   },
+   "lowerFlapY" : {
+    "confidence" : "estimated",
+    "source" : "usaf-3view",
+    "value" : {
+     "corner" : -0.1,
+     "hingeCentre" : -0.28,
+     "hingeEdge" : -0.1,
+     "tip" : -0.11
+    }
+   },
+   "sawtooth" : {
+    "confidence" : "measured",
+    "source" : "usaf-3view",
+    "value" : "Each flap ends in one point (42 deg edges). The airframe-to-nozzle joint is a W with two teeth, x=-15.3 to -15.8. A second zigzag tile band sits at x=-14.75 to -15.1."
+   },
+   "sidewalls" : {
+    "confidence" : "measured",
+    "note" : "Fixed walls: inner is the centre stinger (z=0.165), outer is the tail boom (z=1.135). Visible end faces are pentagons with a dark seam and dot-textured inner tiles (a07).",
+    "source" : "photo-belly-a25",
+    "value" : [[-15.85,0.165],[-16.38,0.165],[-15.85,1.135],[-16.38,1.135]]
+   },
+   "upperFlap" : {
+    "confidence" : "measured",
+    "note" : "[x,z]; pentagon pointing aft. Heights: hinge y=0.74 (centre)/0.60 (edges), corners 0.56, tip 0.42: ESTIMATED",
+    "source" : "photo-belly-a25",
+    "value" : [[-15.85,0.165],[-16.38,0.165],[-16.82,0.65],[-16.38,1.135],[-15.85,1.135]]
+   },
+   "upperFlapY" : {
+    "confidence" : "estimated",
+    "source" : "photo-rear-a05",
+    "value" : {
+     "corner" : 0.56,
+     "hingeCentre" : 0.74,
+     "hingeEdge" : 0.6,
+     "tip" : 0.42
+    }
+   }
+  },
+  "planOutline" : {
+   "confidence" : "measured",
+   "note" : "Right half silhouette from below/above, fins ignored. Includes the 0.15 m slit between flaperon and stabilator.",
+   "source" : "photo-belly-a25",
+   "value" : [[0,0],[-0.1,0.076],[-0.25,0.163],[-0.4,0.242],[-0.7,0.372],[-1,0.462],[-1.3,0.526],[-1.6,0.584],[-1.9,0.632],[-2.2,0.678],[-2.5,0.72],[-2.8,0.756],[-3.1,0.784],[-3.4,0.806],[-3.7,0.824],[-4,0.838],[-4.3,0.85],[-4.6,0.862],[-4.82,0.868],[-5.2,1.291],[-5.75,1.905],[-6.1,1.936],[-6.7,1.994],[-7.3,2.052],[-7.9,2.108],[-8.545,2.16],[-9.085,2.76],[-10.022,3.8],[-11.102,5],[-12.002,6],[-12.705,6.78],[-13.3,6.78],[-13.83,6.78],[-14.61,5.92],[-15.029,4.55],[-15.319,3.6],[-15.556,2.825],[-14.905,2.1],[-15.055,2.1],[-16.1,3.26],[-17.143,4.42],[-17.8,4.42],[-18.422,4.42],[-18.68,3.576],[-18.92,2.79],[-18.13,1.92],[-17.44,1.15],[-16.38,1.14],[-16.82,0.65],[-16.38,0.165],[-17.44,0.15],[-17.57,0]]
+  },
+  "rudder" : {
+   "outlineSide" : {
+    "confidence" : "measured",
+    "note" : "Bottom edge sits 0.23 m above the fin root; hinge line top x=-14.89",
+    "source" : "usaf-3view",
+    "value" : [[-14.89,3.384],[-15.785,3.384],[-17.04,0.76],[-16.15,0.76]]
+   }
+  },
+  "sideProfileBottom" : {
+   "confidence" : "measured",
+   "note" : "Gear doors closed. Interpolated under the nose-gear door (x=-4.6 to -6.3) and main-gear door (x=-11.5 to -12.4). Last three points ESTIMATED.",
+   "source" : "usaf-3view",
+   "value" : [[0,0],[-0.139,-0.067],[-0.287,-0.131],[-0.584,-0.232],[-0.88,-0.305],[-1.176,-0.369],[-1.472,-0.409],[-1.769,-0.445],[-2.065,-0.473],[-2.361,-0.503],[-2.657,-0.524],[-2.953,-0.546],[-3.25,-0.573],[-3.546,-0.591],[-3.842,-0.616],[-4.138,-0.631],[-4.435,-0.652],[-4.879,-0.683],[-5.323,-0.707],[-5.768,-0.726],[-6.212,-0.738],[-6.656,-0.741],[-7.101,-0.732],[-7.693,-0.72],[-8.286,-0.71],[-8.878,-0.701],[-9.471,-0.692],[-10.063,-0.677],[-10.952,-0.665],[-11.692,-0.655],[-12.433,-0.634],[-12.611,-0.619],[-13.025,-0.604],[-13.618,-0.567],[-14.21,-0.521],[-14.803,-0.448],[-15.395,-0.357],[-15.988,-0.253],[-16.432,-0.174],[-16.82,-0.11],[-17,0.02],[-17.57,0.14]]
+  },
+  "sideProfileTop" : {
+   "confidence" : "measured",
+   "note" : "Fuselage+canopy. Points aft of x=-13.3 are ESTIMATED (hidden behind the fin in the drawing). Ends at the stinger tip; stabilators run on to x=-18.92.",
+   "source" : "usaf-3view",
+   "value" : [[0,0],[-0.139,0.104],[-0.287,0.183],[-0.584,0.305],[-0.88,0.393],[-1.176,0.466],[-1.472,0.53],[-1.769,0.595],[-2.065,0.68],[-2.361,0.78],[-2.539,0.854],[-2.657,0.915],[-2.953,1.095],[-3.25,1.259],[-3.546,1.415],[-3.842,1.537],[-4.138,1.595],[-4.435,1.588],[-4.731,1.552],[-5.027,1.509],[-5.323,1.451],[-5.62,1.378],[-5.916,1.354],[-6.212,1.338],[-6.508,1.277],[-6.805,1.189],[-7.101,1.14],[-7.397,1.107],[-7.693,1.085],[-7.989,1.055],[-8.286,1.034],[-8.582,1.018],[-8.878,0.994],[-9.471,0.994],[-10.063,0.994],[-10.952,0.979],[-11.841,0.979],[-12.729,0.979],[-13.203,0.979],[-14,0.95],[-14.9,0.9],[-15.6,0.8],[-16.1,0.7],[-16.38,0.64],[-16.82,0.42],[-17.2,0.3],[-17.57,0.2]]
+  },
+  "spineTopNoCanopy" : {
+   "confidence" : "estimated",
+   "note" : "Same as the top line except x=-2.6 to -5.7, where it follows the cockpit sill on the centreline (cockpit opening).",
+   "source" : "usaf-3view",
+   "value" : [[0,0],[-0.139,0.104],[-0.287,0.183],[-0.584,0.305],[-0.88,0.393],[-1.176,0.466],[-1.472,0.53],[-1.769,0.595],[-2.065,0.68],[-2.361,0.78],[-2.539,0.854],[-2.76,0.72],[-3.4,0.78],[-4.13,0.87],[-4.8,0.97],[-5.26,1.08],[-5.46,1.22],[-5.71,1.357],[-5.92,1.354],[-6.21,1.338],[-6.508,1.277],[-6.805,1.189],[-7.101,1.14],[-7.397,1.107],[-7.693,1.085],[-8.286,1.034],[-8.878,0.994],[-10.063,0.994],[-11.841,0.979],[-13.203,0.979],[-14,0.95],[-14.9,0.9],[-15.6,0.8],[-16.1,0.7],[-16.38,0.64],[-16.82,0.42],[-17.2,0.3],[-17.57,0.2]]
+  },
+  "tailBoom" : {
+   "outlinePlan" : {
+    "confidence" : "measured",
+    "note" : "[x,z]",
+    "source" : "photo-belly-a25",
+    "value" : [[-14.95,1.15],[-15,2.04],[-18.13,1.92],[-17.44,1.15]]
+   },
+   "sawtooth" : {
+    "confidence" : "measured",
+    "source" : "photo-belly-a25",
+    "value" : "Aft end cut at 42 deg in line with the stabilator aft inner edge"
+   },
+   "ySide" : {
+    "confidence" : "measured",
+    "note" : "[x, yTop, yBottom] along the bulge centre z=1.55",
+    "source" : "usaf-3view",
+    "value" : [[-15,0.47,0.22],[-15.8,0.54,0.21],[-16.6,0.545,0.215],[-17.2,0.53,0.225],[-17.7,0.44,0.3],[-18.13,0.39,0.37]]
+   }
+  },
+  "vtail" : {
+   "cantDeg" : {
+    "confidence" : "measured",
+    "source" : "usaf-3view",
+    "value" : 28
+   },
+   "outlineSide" : {
+    "confidence" : "measured",
+    "note" : "Side PROJECTION, not true size: divide heights by cos(cant)",
+    "source" : "usaf-3view",
+    "value" : [[-13.045,0.53],[-14.41,3.384],[-15.785,3.384],[-17.15,0.53]]
+   },
+   "rootZ" : {
+    "confidence" : "measured",
+    "note" : "At y=0.53",
+    "source" : "usaf-3view",
+    "value" : 1.49
+   },
+   "thicknessRatio" : {
+    "confidence" : "estimated",
+    "source" : "photo-front-a08",
+    "value" : 0.05
+   },
+   "tipZ" : {
+    "confidence" : "measured",
+    "note" : "At y=3.384; tips lean outboard",
+    "source" : "usaf-3view",
+    "value" : 3.01
+   }
+  },
+  "wing" : {
+   "blend" : {
+    "confidence" : "estimated",
+    "source" : "photo-top-c04",
+    "value" : "Upper surface blends into the body with a large concave radius between z=1.8 and 2.6; lower surface meets the trunk side in a tighter fillet. Slight conical camber: outer leading edge droops."
+   },
+   "outline" : {
+    "confidence" : "measured",
+    "note" : "Right wing, clockwise from root LE. Root is cut at z=2.04, 0.11 m inside the body chine, so it overlaps the body. Inboard TE is cut at 42 deg parallel to the stabilator LE.",
+    "source" : "photo-belly-a25",
+    "value" : [[-8.437,2.04],[-12.705,6.78],[-13.83,6.78],[-14.61,5.92],[-15.556,2.825],[-14.85,2.04]]
+   },
+   "rootThicknessRatio" : {
+    "confidence" : "published",
+    "source" : "vt-2005",
+    "value" : 0.0592
+   },
+   "rootY" : {
+    "confidence" : "measured",
+    "note" : "Leading edge height at z=2.16",
+    "source" : "usaf-3view",
+    "value" : 0.335
+   },
+   "theoreticalTrapezoid" : {
+    "confidence" : "measured",
+    "note" : "x_LE = -(6.60+0.9004 z), x_TE = -(16.42-0.3057 z). Published S and taper give 9.85 and 1.66.",
+    "source" : "photo-belly-a25",
+    "value" : {
+     "apexX" : -6.6,
+     "rootChordAtCentreline" : 9.82,
+     "tipChord" : 1.642,
+     "trailingEdgeXAtCentreline" : -16.42
+    }
+   },
+   "tipThicknessRatio" : {
+    "confidence" : "published",
+    "source" : "vt-2005",
+    "value" : 0.0429
+   },
+   "tipY" : {
+    "confidence" : "measured",
+    "note" : "From root height and published anhedral; 3-view reads about 0.08",
+    "source" : "usaf-3view",
+    "value" : 0.073
+   }
+  }
+ },
+ "variant" : "Lockheed Martin F-22A Raptor, production. YF-22 and EMD airframes excluded."
+}

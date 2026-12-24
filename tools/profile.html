@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script></head><body><script type="module">
+// Real-time build profile (no virtual time). Posts review/profile.txt. Run with tools/profile.sh
+addEventListener('error', e => fetch('/save?f=profile.txt', { method: 'POST', body: 'ms ERR ' + e.message + e.filename + e.lineno })); addEventListener('unhandledrejection', e => fetch('/save?f=profile.txt', { method: 'POST', body: 'ms REJ ' + (e.reason?.stack || e.reason) }));
+import * as THREE from 'three'; import { buildJet } from '/src/assemble.js'; import * as G from '/src/lib/geo.js';
+const out = [], M = G.Mesh3.prototype, acc = {}, depth = {}; for (const k of ['embed', 'inside', 'extract', 'smooth', 'toGeometry', 'topo', 'clone', 'loopOffsets', 'cap', 'strip']) { const f = M[k]; M[k] = function (...a) { depth[k] = (depth[k] || 0) + 1; const t = performance.now(); try { return f.apply(this, a); } finally { if (--depth[k] === 0) { const e = acc[k] ||= [0, 0]; e[0] += performance.now() - t; e[1]++; } } }; }
+const ref = await (await fetch('/reference/reference.json')).json(), m = new THREE.MeshStandardMaterial(), t0 = performance.now(); await buildJet({ ref, mat: () => m, log: s => out.push(s) }); out.push(`TOTAL ${(performance.now() - t0).toFixed(0)} ms`); for (const k in acc) out.push(`  ${k}: ${acc[k][0].toFixed(0)} ms in ${acc[k][1]} calls`);
+await fetch('/save?f=profile.txt', { method: 'POST', body: out.join('\n') });
+</script></body></html>

@@ -1,0 +1,6 @@
+#!/bin/bash
+# Collects the page's files into publish/ and strips local paths from the reference sheet.
+cd "$(dirname "$0")/.." || exit 1; rm -rf publish; mkdir -p publish/reference publish/src/{lib,parts,surface,viewer}
+cp index.html publish/; cp src/assemble.js publish/src/; cp src/lib/geo.js publish/src/lib/; cp src/parts/*.js publish/src/parts/; cp src/surface/*.js publish/src/surface/; cp src/viewer/*.js publish/src/viewer/; mkdir -p publish/src/viewer/features; rm -f publish/src/viewer/features/*; cp src/viewer/features/*.js publish/src/viewer/features/ 2>/dev/null; rm -f publish/src/viewer/selftest.js
+perl -MJSON::PP -e 'local $/; open F,"<","reference/reference.json"; my $j=decode_json(<F>); for (values %{$j->{photos}}) { delete $_->{file} if ref $_ eq "HASH" } open O,">","publish/reference/reference.json"; print O JSON::PP->new->canonical->encode($j)'
+echo "private strings found:"; P="AppData|C:[/\\\\]+Users|scratchpad|@gmail"; [ -s tools/private.txt ] && P="$P|$(tr -d '\r' < tools/private.txt | paste -sd'|')"; grep -rniE "$P" publish | cut -c1-200; echo "local-only references:"; grep -rnE "selftest|localhost|/save\?|test\.html|bench\.html" publish | cut -c1-180; echo "outside hosts:"; grep -rhoE "https?://[a-zA-Z0-9./_-]+" publish/index.html publish/src | sort | uniq -c; find publish -type f | wc -l; du -sk publish

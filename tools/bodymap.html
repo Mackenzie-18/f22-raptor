@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script><pre id="log"></pre><script type="module">
+// Measures the uncut fuselage again and writes review/bodymap.txt: paste it into DATA in src/surface/bodymap.js after the body shape changes.
+import * as THREE from 'three'; import { buildJet } from '/src/assemble.js'; import { measureBody } from '/src/surface/bodymap.js';
+const L = document.getElementById('log'), log = (...a) => L.textContent += a.join(' ') + '\n'; addEventListener('unhandledrejection', e => log('error', e.reason?.stack));
+const ref = await (await fetch('/reference/reference.json')).json(), m = new THREE.MeshBasicMaterial(), jet = await buildJet({ ref, mat: () => m, log: () => {} }), d = measureBody(jet.userData.shared.rawBody);
+await fetch('/save?f=bodymap.txt', { method: 'POST', body: d }); log('stations', d.split(' ').length, 'bytes', d.length); log('DONE');
+</script>

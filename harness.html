@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>harness</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<style>body{margin:0;background:#888;font:12px monospace}pre{white-space:pre-wrap}</style></head><body><pre id="log"></pre>
+<script type="module">
+// Test harness. Query: parts=airframe,mechanical  views=front,rear,side,top,belly,q1,q2,x:<px,py,pz>:<tx,ty,tz>:<fov>
+//  mode=clay|wire|normal|lit|back  joints=gear:0,canopy:1  audit=1  clash=1  hide=a,b  only=a,b  out=<file prefix>  w=1600 h=900
+//  sect=x:-8   cuts the model with a plane (x|y|z : value) to show the inside.   scale=<metres across> for orthographic views
+import * as THREE from 'three';
+import { buildJet } from '/src/assemble.js';
+import { auditTree } from '/src/lib/geo.js';
+const q = new URLSearchParams(location.search), L = document.getElementById('log'), log = (...a) => { L.textContent += a.join(' ') + '\n'; };
+addEventListener('error', e => log('PAGE ERROR', e.message, e.filename, e.lineno)); addEventListener('unhandledrejection', e => log('REJECTED', e.reason?.stack || e.reason));
+const ce = console.error, cw = console.warn; console.error = (...a) => { log('console.error', ...a.map(x => x?.stack || String(x)).map(s => s.slice(0, 1500))); ce(...a); }; console.warn = (...a) => { log('console.warn', ...a.map(x => String(x)).map(s => s.slice(0, 500))); cw(...a); };
+const W = +(q.get('w') || 1600), H = +(q.get('h') || 900), mode = q.get('mode') || 'clay', out = q.get('out') || 'shot';
+const ref = await (await fetch('/reference/reference.json')).json().catch(() => null);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = mode === 'lit' ? THREE.AgXToneMapping : THREE.NoToneMapping; document.body.append(renderer.domElement); renderer.localClippingEnabled = true;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(mode === 'lit' ? 0x9aa6b2 : 0xb9bcc0);
+const planes = []; if (q.get('sect')) { const [ax, v] = q.get('sect').split(':'), s = v.startsWith('<') ? -1 : 1, n = new THREE.Vector3(ax === 'x' ? 1 : 0, ax === 'y' ? 1 : 0, ax === 'z' ? 1 : 0).multiplyScalar(-s); planes.push(new THREE.Plane(n, s * parseFloat(v.replace('<', '')))); }
+const tint = { glassCanopy: 0xb99a4a, tyre: 0x333333, bay: 0xe6e6e2, gearWhite: 0xeeeeee, nozzleMetal: 0x6f6a66, nozzleInner: 0x4a4644, cockpitDark: 0x444444, duct: 0xdfe3e6, metalDark: 0x555555, metalBare: 0x9a9a9a, oleo: 0xcfd6dd };
+const clays = new Map(), clay = s => { if (!clays.has(s)) clays.set(s, mode === 'normal' ? new THREE.MeshNormalMaterial({ clippingPlanes: planes, side: planes.length ? THREE.DoubleSide : THREE.FrontSide }) : new THREE.MeshStandardMaterial({ color: tint[s] ?? 0xa4a6a8, roughness: .62, metalness: 0, wireframe: mode === 'wire', side: mode === 'back' ? THREE.BackSide : planes.length ? THREE.DoubleSide : THREE.FrontSide, transparent: s === 'glassCanopy', opacity: s === 'glassCanopy' ? .45 : 1, clippingPlanes: planes, name: s })); return clays.get(s); };
+let mat = clay;
+if (mode === 'lit') { try { const M = await import('/src/surface/materials.js'); const set = await M.createMaterials({ renderer, ref, quality: q.get('quality') || 'high', scene }); mat = s => set.get(s); } catch (e) { log('materials unavailable:', e.stack); } }
+const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(9, 16, 12); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -.0004; key.shadow.normalBias = .02; Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 }); key.target.position.set(-9, 0, 0);
+scene.add(key, key.target, new THREE.HemisphereLight(0xffffff, 0x8f8a84, 1.25)); const fill = new THREE.DirectionalLight(0xdfe8ff, .7); fill.position.set(-30, -8, -20); scene.add(fill);
+if (mode === 'lit') { try { const E = await import('/src/viewer/environments.js'); await E.applyEnvironment({ renderer, scene, name: q.get('env') || 'studio', harness: true, lights: { key, fill } }); } catch (e) { log('environment unavailable:', e.message); const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .03).texture; } }
+const jet = await buildJet({ ref, mat, log, quality: q.get('quality') || 'high', parts: (q.get('parts') || 'airframe,mechanical,cockpit,surface').split(',') }); scene.add(jet);
+for (const j of (q.get('joints') || '').split(',').filter(Boolean)) { const [n, v] = j.split(':'), J = jet.userData.joints?.[n]; if (J) J.set(+v); else log('no joint', n, '- have', Object.keys(jet.userData.joints || {}).join()); }
+const hide = (q.get('hide') || '').split(',').filter(Boolean), only = (q.get('only') || '').split(',').filter(Boolean), m2 = (o, l) => l.some(n => o.name.toLowerCase().includes(n.toLowerCase()));
+if (hide.length) jet.traverse(o => { if (m2(o, hide)) o.visible = false; });
+if (only.length) jet.traverse(o => { if (o.isMesh) { let k = false; for (let p = o; p; p = p.parent) if (m2(p, only)) k = true; if (!k) o.visible = false; } });
+jet.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(jet); const f = v => v.toArray().map(x => x.toFixed(3)).join(', ');
+if (!bb.isEmpty()) log(`BOUNDS min [${f(bb.min)}] max [${f(bb.max)}] size [${f(bb.getSize(new THREE.Vector3()))}]`);
+if (q.get('list')) jet.traverse(o => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o); log(`  ${o.name} slots=${o.userData.slots} min[${f(b.min)}] max[${f(b.max)}]`); } });
+if (q.get('audit')) { const rows = auditTree(jet); let bad = 0, tri = 0; for (const r of rows) { tri += r.triangles; if (!r.ok) { bad++; log(`FAIL ${r.name}: open=${r.open} nonManifold=${r.nonManifold} flipped=${r.flipped} opposed=${r.opposed} inverted=${r.inverted} degenerate=${r.degenerate} near ${JSON.stringify(r.where)}`); } } log(`AUDIT parts=${rows.length} failed=${bad} triangles=${tri}`); }
+if (q.get('clash')) { const { auditGeometry } = await import('/vendor/geometry-quality-kit/geometry-audit.js'); try { const r = auditGeometry(jet, { maxTriangles: 2e6, top: 40 }); log('CLASH', JSON.stringify(r.summary || {}).slice(0, 1500)); for (const k of Object.keys(r)) if (Array.isArray(r[k])) for (const h of r[k].slice(0, 40)) log(`  ${k}: ${JSON.stringify(h).slice(0, 260)}`); } catch (e) { log('clash audit failed', e.stack); } }
+const C = new THREE.Vector3(-9.46, .35, 0), A = W / H, S = +(q.get('scale') || 0), ortho = (dir, up, w) => { const s = S || w, c = new THREE.OrthographicCamera(-s / 2, s / 2, s / 2 / A, -s / 2 / A, .1, 100); c.position.copy(C).addScaledVector(dir, 40); c.up.copy(up); c.lookAt(C); return c; }, V = (x, y, z) => new THREE.Vector3(x, y, z), persp = (p, t, fov = 30) => { const c = new THREE.PerspectiveCamera(fov, A, .02, 300); c.position.copy(p); c.lookAt(t); return c; };
+const VW = { front: () => ortho(V(1, 0, 0), V(0, 1, 0), 15), rear: () => ortho(V(-1, 0, 0), V(0, 1, 0), 15), side: () => ortho(V(0, 0, 1), V(0, 1, 0), 21), left: () => ortho(V(0, 0, -1), V(0, 1, 0), 21), top: () => ortho(V(0, 1, 0), V(0, 0, -1), 26), belly: () => ortho(V(0, -1, 0), V(0, 0, 1), 26), q1: () => persp(V(13, 5.5, 15), V(-8.6, -.2, 0), 32), q2: () => persp(V(-34, 6.5, 15), V(-10.4, 0, 0), 32), q3: () => persp(V(11, -7, 13), V(-8.6, 0, 0), 34), q4: () => persp(V(-31, -7, 13), V(-10.4, 0, 0), 34) };
+for (const v of (q.get('views') || 'q1').split(/,(?=x:|[a-z]\w*(?:,|$))/).filter(Boolean)) {
+  let cam, tag = v; if (v.startsWith('x:')) { const [, p, t, fov] = v.split(':'); cam = persp(V(...p.split(',').map(Number)), V(...t.split(',').map(Number)), +(fov || 35)); tag = 'x' + (VW._n = (VW._n || 0) + 1); } else if (VW[v]) cam = VW[v](); else { log('unknown view', v); continue; }
+  cam.updateMatrixWorld(); renderer.render(scene, cam); const b = await new Promise(r => renderer.domElement.toBlob(r, 'image/png')); await fetch(`/save?f=${out}-${tag}.png`, { method: 'POST', body: b }); log(`saved review/${out}-${tag}.png calls=${renderer.info.render.calls} tris=${renderer.info.render.triangles}`);
+}
+if (jet.userData.errors?.length) log('BUILD ERRORS', jet.userData.errors.length); log('DONE');
+</script></body></html>

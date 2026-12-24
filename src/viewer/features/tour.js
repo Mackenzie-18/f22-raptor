@@ -1,0 +1,42 @@
+// Guided tour: nine places on the aircraft, each with two plain sentences from the reference sheet, and the parts moving where it helps.
+// It never takes the view away: the first touch of the canvas, the wheel or a key that turns the view ends it on the spot and leaves the camera
+// where it is. Left with Escape or at the end, the camera goes back to where it was. The parts always return to how they were found.
+import * as THREE from 'three';
+
+export async function create(v) {
+  const { app, controls, ref, state } = v, V = (...a) => new THREE.Vector3(...a), val = (k, d) => ref?.dimensions?.[k]?.value ?? d, two = x => x.toFixed(2), D = { L: val('length', 18.92), S: val('span', 13.56), H: val('height', 5.08), T: val('htailSpan', 8.84), vec: val('nozzleVectorDeg', 20), cant: val('vtailCantDeg', 28) };
+  const part = (k, x) => () => { if (app.has(k) || k === 'burner') app.set(k, x); }, joint = (n, t) => () => v.move(n, t);
+  // at: what is looked at; dir: from there to the camera; d: distance; run: [[seconds after arriving, what happens]]; end: when leaving
+  const STOPS = [
+    { title: 'The aircraft', text: `The F-22A is ${two(D.L)} m long and ${two(D.S)} m across the wings. On its wheels it stands ${two(D.H)} m tall.`, view: 'hero', hold: 7 },
+    { title: 'Canopy', text: 'The canopy is a single frameless bubble with no windscreen bow. It is hinged at the rear and opens upward.', at: [-4.5, 1.25, 0], dir: [.60, .30, .74], d: 7.4, run: [[.4, part('canopy', true)], [6.2, part('canopy', false)]], hold: 9.5 },
+    { title: 'Air intakes', text: 'Each upper intake lip is swept 42 degrees, the same angle as the leading edge of the wing. A gap separates the inner lip from the side of the body.', at: [-6.2, -.1, 1.0], dir: [.86, .13, .62], d: 5.6, hold: 8 },
+    { title: 'Weapon bays', text: 'The main bay is split along the centreline, with a folding two-panel door on each side. A smaller bay with its own doors lies in the outer wall of each intake.', at: [-8.7, -.55, .45], dir: [.34, -.66, .67], d: 9.2, run: [[.4, part('bays', true)], [7.6, part('bays', false)]], hold: 9.8 },
+    { title: 'Landing gear', text: `The main wheels stand ${two(ref?.dimensions?.mainTrack?.value ?? 3.23)} m apart, on legs that slant outward from the lower corners of the body. The single nose wheel retracts forward.`, at: [-9.6, -.9, .9], dir: [.46, .03, .89], d: 9.6, before: part('gear', true), run: [[1, part('gear', false)], [5.8, part('gear', true)]], hold: 11 },
+    { title: 'Gun and refuelling doors', text: 'The M61A2 gun fires from behind a door above the right wing root, on this side only. The refuelling doors lie on the centreline and split down the middle.', at: [-9.3, .8, .75], dir: [.30, .78, .56], d: 5.4, run: [[.5, joint('gunDoor', 1)], [1.6, joint('refuelDoor', 1)], [6.6, joint('gunDoor', 0)], [7, joint('refuelDoor', 0)]], hold: 9 },
+    { title: 'Wings', text: 'The leading edges are swept 42 degrees and the wing area is 78.04 m². From root to tip the wings droop by 3.25 degrees.', at: [-13.2, .3, 2.4], dir: [-.66, .52, .54], d: 11.5, run: [[.3, part('surfaces', true)], [9.2, part('surfaces', false)]], hold: 10.4 },
+    { title: 'Tails', text: `The two fins lean outward by ${Math.round(D.cant)} degrees. Each stabilator turns as a whole, and tip to tip they span ${two(D.T)} m.`, at: [-15.9, 1.35, .4], dir: [-.70, .26, .66], d: 11.8, run: [[.6, () => { for (const [n, t] of [['stabL', .7], ['stabR', .7], ['rudderL', .6], ['rudderR', .6]]) v.move(n, t, 900); }], [2.4, () => { for (const [n, t] of [['stabL', -.7], ['stabR', -.7], ['rudderL', -.6], ['rudderR', -.6]]) v.move(n, t, 1300); }], [4.6, () => { for (const n of ['stabL', 'stabR', 'rudderL', 'rudderR']) v.move(n, 0, 900); }]], hold: 8.5 },
+    { title: 'Nozzles', text: `Each nozzle ends in two pointed flaps. They swing up to ${D.vec} degrees up or down to steer the thrust.`, at: [-17.0, .3, 0], dir: [-.84, .30, .50], d: 7.4, run: [[.5, () => v.move('nozzlePitch', 1, 900)], [2, () => v.move('nozzlePitch', -1, 1400)], [4, () => v.move('nozzlePitch', 0, 900)], [5.2, part('burner', true)], [9.6, part('burner', false)]], hold: 11 },
+  ];
+  const KEEP = ['gear', 'canopy', 'bays', 'surfaces', 'burner'], REST = ['gunDoor', 'refuelDoor', 'stabL', 'stabR', 'rudderL', 'rudderR', 'nozzlePitch']; let low = 0, i = 0, t = 0, there = false, paused = false, was = null, done = 0;
+  const room = () => v.ui?.margins?.().bottom ?? 0, pose = s => { if (s.view) { const p = app.pose(s.view); low = room(); p.P = p.P.clone().addScaledVector(V(0, 1, 0).applyQuaternion(p.q), -p.d * Math.tan(p.fov * Math.PI / 360) * .17); p.d *= 1.07; /* some air between the wheels and the caption */ return p; } const dir = V(...s.dir).normalize(), base = controls.homeFov || 32, k = Math.max(1, 1.3 / v.camera.aspect), m = new THREE.Matrix4().lookAt(dir, V(0, 0, 0), V(0, 1, 0)), q = new THREE.Quaternion().setFromRotationMatrix(m), d = s.d * k; return { P: V(...s.at).addScaledVector(V(0, 1, 0).applyQuaternion(q), -d * Math.tan(base * Math.PI / 360) * .16), q, d, fov: base }; }; // a little below the middle, clear of the caption
+  const rest = () => { for (const k of KEEP) if (app.has(k) || k === 'burner') if (state[k] !== was[k]) app.set(k, was[k]); for (const n of REST) if (v.joints[n] && Math.abs((v.pos[n] ?? 0) - was.pos[n]) > 1e-3) v.move(n, was.pos[n], 900); };
+  const visit = n => { rest(); i = n; t = 0; done = 0; there = false; const s = STOPS[i], p = pose(s); s.before?.(); const bump = controls.clearBump?.(p) ?? null, far = controls.P.distanceTo(p.P) + Math.abs(controls.d - p.d) * .4 + controls.q.angleTo(p.q) * 5; controls.go(p, Math.min(4200, 1500 + far * 130 + (bump || 0) * 45), false, bump); state.view = null; v.ui?.refresh(); };
+  const me = {
+    id: 'tour', title: 'Guided tour', hint: 'Nine stops with moving parts, about two minutes', active: false, keep: true, ownsView: true, keys: [['N, P', 'next, previous stop'], ['K', 'pause']], stops: STOPS, get at() { return i; }, get arrived() { return there; },
+    note: () => ({ title: STOPS[i].title, step: `${i + 1} of ${STOPS.length}`, text: STOPS[i].text }),
+    start() { if (me.active) return; me.active = true; paused = v.reduced; was = { ...Object.fromEntries(KEEP.map(k => [k, state[k]])), view: state.view, pose: { ...controls.pose(), fov: v.camera.fov }, pos: Object.fromEntries(REST.map(n => [n, v.pos[n] ?? 0])) }; if (state.explode) app.set('explode', false); i = 0; v.ui?.refresh(); /* the caption is there first, so that the first view keeps clear of it */ visit(0); },
+    // how: 'hand' = the user took the view, or the name of a preset: the camera is left alone
+    stop(how = null) { if (!me.active) return; me.active = false; rest(); if (how === null) { const p = was.pose, view = was.view; controls.go(p, 1800, false, controls.clearBump?.(p) ?? null); state.view = view; } v.ui?.refresh(); },
+    update(dt) { if (!me.active) return false; const c = controls; if (c.pointers.size || Math.abs(c.zoom) > .001 || c.keys.size || c.held || c.turn) { me.stop('hand'); return true; }
+      if (STOPS[i].view && Math.abs(room() - low) > .012) controls.go(pose(STOPS[i]), 700); /* the caption changed its height after the camera had left */ if (!there) { if (!c.anim) there = true; return true; } const s = STOPS[i]; if (paused && !v.reduced && done >= (s.run?.length || 0)) return false; t += dt; while (s.run && done < s.run.length && t >= s.run[done][0]) s.run[done++][1](); if (t > s.hold && !paused) { if (i < STOPS.length - 1) visit(i + 1); else app.feature('tour', false); } return !paused || done < (s.run?.length || 0); },
+    key(e, down) { if (!me.active || !down) return false; const k = e.key.toLowerCase(); if (k === 'n') { if (i < STOPS.length - 1) visit(i + 1); return true; } if (k === 'p') { if (i) visit(i - 1); return true; } if (k === 'k') { paused = !paused; v.ui?.refresh(); return true; } return false; },
+    controls: [
+      { type: 'button', id: 'back', label: 'Previous', show: () => i > 0, run: () => visit(i - 1) },
+      { type: 'button', id: 'next', label: 'Next', show: () => i < STOPS.length - 1, run: () => visit(i + 1) },
+      { type: 'button', id: 'pause', label: 'Pause', text: () => (paused ? 'Play' : 'Pause'), show: () => !v.reduced, run: () => { paused = !paused; } },
+      { type: 'range', id: 'stop', label: 'Stop', min: 1, max: STOPS.length, step: 1, show: () => false, get: () => i + 1, set: x => visit(Math.round(x) - 1) },
+    ],
+  };
+  return me;
+}

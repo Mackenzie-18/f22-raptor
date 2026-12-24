@@ -1,0 +1,9 @@
+# built from src by tools/make_publish.sh
+/publish/
+# test pictures, test pages and the working log; the review table and the 3D export are kept
+/review/*
+!/review/ROUNDS.md
+!/review/f22a.glb
+# names the build script searches for, kept on this computer only
+/tools/private.txt
+.claude/
